@@ -1,0 +1,713 @@
+[
+  {
+    "sourceId": "varanda",
+    "slug": "varanda-nos-ingleses",
+    "name": "Varanda e aconchego",
+    "caption": "Café com vista para o mar",
+    "description": "Uma prévia dos ambientes e seus detalhes.",
+    "cover": {
+      "src": "media/estadias/figma/varanda.png.webp",
+      "alt": "Varanda e aconchego"
+    },
+    "rooms": [
+      {
+        "id": "varanda-0",
+        "name": "Sala de estar",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/0-0.jpeg.webp",
+            "alt": "Sala de estar · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/0-1.jpeg.webp",
+            "alt": "Sala de estar · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/0-2.jpeg.webp",
+            "alt": "Sala de estar · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "varanda-1",
+        "name": "Cozinha",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/1-0.jpeg.webp",
+            "alt": "Cozinha · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/1-1.jpeg.webp",
+            "alt": "Cozinha · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "varanda-2",
+        "name": "Quarto de casal",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/2-0.jpeg.webp",
+            "alt": "Quarto de casal · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/2-1.jpeg.webp",
+            "alt": "Quarto de casal · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/2-2.jpeg.webp",
+            "alt": "Quarto de casal · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "varanda-3",
+        "name": "Quarto com beliche",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/3-0.jpeg.webp",
+            "alt": "Quarto com beliche · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/3-1.jpeg.webp",
+            "alt": "Quarto com beliche · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/3-2.jpeg.webp",
+            "alt": "Quarto com beliche · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "varanda-4",
+        "name": "Banheiros",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/4-0.jpeg.webp",
+            "alt": "Banheiros · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/4-1.jpeg.webp",
+            "alt": "Banheiros · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "varanda-5",
+        "name": "Varanda",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/5-0.jpeg.webp",
+            "alt": "Varanda · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/5-1.jpeg.webp",
+            "alt": "Varanda · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/5-2.jpeg.webp",
+            "alt": "Varanda · vista 3"
+          }
+        ]
+      }
+    ],
+    "guests": 4,
+    "bedrooms": 2,
+    "rate": 320,
+    "beachfront": false,
+    "entire": true,
+    "featured": true,
+    "nearby": [
+      "yoga-com-marina",
+      "mesa-da-restinga"
+    ],
+    "point": [
+      43.8,
+      35
+    ]
+  },
+  {
+    "sourceId": "integrados",
+    "slug": "ambientes-integrados",
+    "name": "Ambientes integrados",
+    "caption": "Espaço para reunir a família",
+    "description": "Sala, cozinha e quartos em um tour por ambientes.",
+    "cover": {
+      "src": "media/estadias/figma/sala.png.webp",
+      "alt": "Ambientes integrados"
+    },
+    "rooms": [
+      {
+        "id": "sala",
+        "name": "Sala de estar e jantar",
+        "photos": [
+          {
+            "src": "media/estadias/figma/integrada.png.webp",
+            "alt": "Sala integrada"
+          },
+          {
+            "src": "media/estadias/figma/sala.png.webp",
+            "alt": "Sala de estar"
+          },
+          {
+            "src": "media/estadias/figma/jantar.png.webp",
+            "alt": "Sala de jantar"
+          }
+        ]
+      },
+      {
+        "id": "cozinha",
+        "name": "Cozinha",
+        "photos": [
+          {
+            "src": "media/estadias/figma/cozinha.png.webp",
+            "alt": "Cozinha"
+          }
+        ]
+      },
+      {
+        "id": "quarto",
+        "name": "Quarto de casal",
+        "photos": [
+          {
+            "src": "media/estadias/figma/quarto.png.webp",
+            "alt": "Quarto de casal"
+          }
+        ]
+      },
+      {
+        "id": "beliche",
+        "name": "Quarto com beliche",
+        "photos": [
+          {
+            "src": "media/estadias/figma/beliche.png.webp",
+            "alt": "Quarto com beliche"
+          }
+        ]
+      },
+      {
+        "id": "banheiro",
+        "name": "Banheiro",
+        "photos": [
+          {
+            "src": "media/estadias/figma/banheiro.png.webp",
+            "alt": "Banheiro"
+          }
+        ]
+      },
+      {
+        "id": "trabalho",
+        "name": "Espaço de trabalho",
+        "photos": [
+          {
+            "src": "media/estadias/figma/trabalho.png.webp",
+            "alt": "Espaço de trabalho"
+          }
+        ]
+      }
+    ],
+    "guests": 4,
+    "bedrooms": 3,
+    "rate": 300,
+    "beachfront": false,
+    "entire": true,
+    "featured": true,
+    "nearby": [
+      "mesa-da-restinga",
+      "caminhos-da-restinga"
+    ],
+    "bookingCycle": [
+      12,
+      4
+    ]
+  },
+  {
+    "sourceId": "terraco",
+    "slug": "terraco-da-costa",
+    "name": "Terraço ao sol",
+    "caption": "Dias de sol, noites ao ar livre",
+    "description": "Área externa, sala e quarto para explorar.",
+    "cover": {
+      "src": "media/estadias/figma/terraco.png.webp",
+      "alt": "Terraço ao sol"
+    },
+    "rooms": [
+      {
+        "id": "terraco-0",
+        "name": "Terraço",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/0-0.jpeg.webp",
+            "alt": "Terraço · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/0-1.jpeg.webp",
+            "alt": "Terraço · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/terraco/0-2.jpeg.webp",
+            "alt": "Terraço · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "terraco-1",
+        "name": "Sala e cozinha",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/1-0.jpeg.webp",
+            "alt": "Sala e cozinha · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/1-1.jpeg.webp",
+            "alt": "Sala e cozinha · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/terraco/1-2.jpeg.webp",
+            "alt": "Sala e cozinha · vista 3"
+          },
+          {
+            "src": "media/estadias/properties/terraco/1-3.jpeg.webp",
+            "alt": "Sala e cozinha · vista 4"
+          }
+        ]
+      },
+      {
+        "id": "terraco-2",
+        "name": "Quarto azul",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/2-0.jpeg.webp",
+            "alt": "Quarto azul · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/2-1.jpeg.webp",
+            "alt": "Quarto azul · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "terraco-3",
+        "name": "Quarto iluminado",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/3-0.jpeg.webp",
+            "alt": "Quarto iluminado · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/3-1.jpeg.webp",
+            "alt": "Quarto iluminado · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "terraco-4",
+        "name": "Quarto com beliche",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/4-0.jpeg.webp",
+            "alt": "Quarto com beliche · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/4-1.jpeg.webp",
+            "alt": "Quarto com beliche · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "terraco-5",
+        "name": "Banheiros",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/5-0.jpeg.webp",
+            "alt": "Banheiros · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/5-1.jpeg.webp",
+            "alt": "Banheiros · vista 2"
+          }
+        ]
+      }
+    ],
+    "guests": 4,
+    "bedrooms": 1,
+    "rate": 350,
+    "beachfront": true,
+    "entire": true,
+    "featured": true,
+    "nearby": [
+      "mesa-da-restinga",
+      "caminhos-da-restinga"
+    ],
+    "point": [
+      61,
+      76
+    ]
+  },
+  {
+    "sourceId": "suite-brisa",
+    "slug": "suite-da-restinga",
+    "name": "Suíte Brisa",
+    "caption": "Uma pausa a dois",
+    "description": "Suíte privativa com cozinha compartilhada para dias leves.",
+    "cover": {
+      "src": "media/estadias/figma/quarto.png.webp",
+      "alt": "Suíte Brisa"
+    },
+    "rooms": [
+      {
+        "id": "brisa-quarto",
+        "name": "Suíte privativa",
+        "photos": [
+          {
+            "src": "media/estadias/figma/quarto.png.webp",
+            "alt": "Suíte privativa"
+          }
+        ]
+      },
+      {
+        "id": "brisa-banheiro",
+        "name": "Banheiro privativo",
+        "photos": [
+          {
+            "src": "media/estadias/figma/banheiro.png.webp",
+            "alt": "Banheiro privativo"
+          }
+        ]
+      },
+      {
+        "id": "brisa-cozinha",
+        "name": "Cozinha compartilhada",
+        "photos": [
+          {
+            "src": "media/estadias/figma/cozinha.png.webp",
+            "alt": "Cozinha compartilhada"
+          }
+        ]
+      }
+    ],
+    "guests": 2,
+    "bedrooms": 1,
+    "rate": 190,
+    "beachfront": false,
+    "entire": false,
+    "featured": false,
+    "nearby": [
+      "yoga-com-marina",
+      "caminhos-da-restinga"
+    ],
+    "bookingCycle": [
+      11,
+      6
+    ]
+  },
+  {
+    "sourceId": "ferias-em-familia",
+    "slug": "vila-da-brisa",
+    "name": "Férias em família",
+    "caption": "Uma casa para dias em família",
+    "description": "Espaços para reunir a família e curtir a estadia juntos.",
+    "cover": {
+      "src": "media/estadias/properties/varanda/0-1.jpeg.webp",
+      "alt": "Férias em família"
+    },
+    "rooms": [
+      {
+        "id": "familia-varanda-0",
+        "name": "Sala de estar",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/0-0.jpeg.webp",
+            "alt": "Sala de estar · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/0-1.jpeg.webp",
+            "alt": "Sala de estar · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/0-2.jpeg.webp",
+            "alt": "Sala de estar · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "familia-varanda-1",
+        "name": "Cozinha",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/1-0.jpeg.webp",
+            "alt": "Cozinha · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/1-1.jpeg.webp",
+            "alt": "Cozinha · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "familia-varanda-2",
+        "name": "Quarto de casal",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/2-0.jpeg.webp",
+            "alt": "Quarto de casal · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/2-1.jpeg.webp",
+            "alt": "Quarto de casal · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/2-2.jpeg.webp",
+            "alt": "Quarto de casal · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "familia-varanda-3",
+        "name": "Quarto com beliche",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/3-0.jpeg.webp",
+            "alt": "Quarto com beliche · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/3-1.jpeg.webp",
+            "alt": "Quarto com beliche · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/3-2.jpeg.webp",
+            "alt": "Quarto com beliche · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "familia-varanda-4",
+        "name": "Banheiros",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/4-0.jpeg.webp",
+            "alt": "Banheiros · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/4-1.jpeg.webp",
+            "alt": "Banheiros · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "familia-varanda-5",
+        "name": "Varanda",
+        "photos": [
+          {
+            "src": "media/estadias/properties/varanda/5-0.jpeg.webp",
+            "alt": "Varanda · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/varanda/5-1.jpeg.webp",
+            "alt": "Varanda · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/varanda/5-2.jpeg.webp",
+            "alt": "Varanda · vista 3"
+          }
+        ]
+      }
+    ],
+    "guests": 6,
+    "bedrooms": 3,
+    "rate": 390,
+    "beachfront": false,
+    "entire": true,
+    "featured": false,
+    "nearby": [
+      "vela-da-costa",
+      "caminhos-da-restinga"
+    ]
+  },
+  {
+    "sourceId": "refugio-a-dois",
+    "slug": "refugio-do-mirante",
+    "name": "Refúgio a dois",
+    "caption": "Luz natural e tempo à mesa",
+    "description": "Um cantinho para descansar e aproveitar os dias a dois.",
+    "cover": {
+      "src": "media/estadias/figma/quarto.png.webp",
+      "alt": "Refúgio a dois"
+    },
+    "rooms": [
+      {
+        "id": "refugio-quarto",
+        "name": "Quarto de casal",
+        "photos": [
+          {
+            "src": "media/estadias/figma/quarto.png.webp",
+            "alt": "Quarto de casal"
+          }
+        ]
+      },
+      {
+        "id": "refugio-cozinha",
+        "name": "Cozinha",
+        "photos": [
+          {
+            "src": "media/estadias/figma/cozinha.png.webp",
+            "alt": "Cozinha"
+          }
+        ]
+      },
+      {
+        "id": "refugio-trabalho",
+        "name": "Espaço de trabalho",
+        "photos": [
+          {
+            "src": "media/estadias/figma/trabalho.png.webp",
+            "alt": "Espaço de trabalho"
+          }
+        ]
+      },
+      {
+        "id": "refugio-banheiro",
+        "name": "Banheiro",
+        "photos": [
+          {
+            "src": "media/estadias/figma/banheiro.png.webp",
+            "alt": "Banheiro"
+          }
+        ]
+      }
+    ],
+    "guests": 2,
+    "bedrooms": 2,
+    "rate": 260,
+    "beachfront": false,
+    "entire": true,
+    "featured": false,
+    "nearby": [
+      "yoga-com-marina",
+      "vela-da-costa"
+    ],
+    "bookingCycle": [
+      14,
+      2
+    ]
+  },
+  {
+    "sourceId": "encontro-com-o-mar",
+    "slug": "encontro-com-o-mar",
+    "name": "Encontro com o mar",
+    "caption": "Imagens ilustrativas",
+    "description": "Uma estadia pé na areia, com espaço para todo mundo.",
+    "cover": {
+      "src": "media/estadias/figma/terraco.png.webp",
+      "alt": "Encontro com o mar"
+    },
+    "rooms": [
+      {
+        "id": "mar-terraco-0",
+        "name": "Terraço",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/0-0.jpeg.webp",
+            "alt": "Terraço · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/0-1.jpeg.webp",
+            "alt": "Terraço · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/terraco/0-2.jpeg.webp",
+            "alt": "Terraço · vista 3"
+          }
+        ]
+      },
+      {
+        "id": "mar-terraco-1",
+        "name": "Sala e cozinha",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/1-0.jpeg.webp",
+            "alt": "Sala e cozinha · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/1-1.jpeg.webp",
+            "alt": "Sala e cozinha · vista 2"
+          },
+          {
+            "src": "media/estadias/properties/terraco/1-2.jpeg.webp",
+            "alt": "Sala e cozinha · vista 3"
+          },
+          {
+            "src": "media/estadias/properties/terraco/1-3.jpeg.webp",
+            "alt": "Sala e cozinha · vista 4"
+          }
+        ]
+      },
+      {
+        "id": "mar-terraco-2",
+        "name": "Quarto azul",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/2-0.jpeg.webp",
+            "alt": "Quarto azul · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/2-1.jpeg.webp",
+            "alt": "Quarto azul · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "mar-terraco-3",
+        "name": "Quarto iluminado",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/3-0.jpeg.webp",
+            "alt": "Quarto iluminado · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/3-1.jpeg.webp",
+            "alt": "Quarto iluminado · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "mar-terraco-4",
+        "name": "Quarto com beliche",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/4-0.jpeg.webp",
+            "alt": "Quarto com beliche · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/4-1.jpeg.webp",
+            "alt": "Quarto com beliche · vista 2"
+          }
+        ]
+      },
+      {
+        "id": "mar-terraco-5",
+        "name": "Banheiros",
+        "photos": [
+          {
+            "src": "media/estadias/properties/terraco/5-0.jpeg.webp",
+            "alt": "Banheiros · vista 1"
+          },
+          {
+            "src": "media/estadias/properties/terraco/5-1.jpeg.webp",
+            "alt": "Banheiros · vista 2"
+          }
+        ]
+      }
+    ],
+    "guests": 8,
+    "bedrooms": 2,
+    "rate": 540,
+    "beachfront": true,
+    "entire": true,
+    "featured": false,
+    "nearby": [
+      "vela-da-costa",
+      "mesa-da-restinga"
+    ]
+  }
+]

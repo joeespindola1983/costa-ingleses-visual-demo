@@ -1,0 +1,98 @@
+{
+  "categories": [
+    [
+      "bem-estar",
+      "Bem-estar"
+    ],
+    [
+      "restaurantes",
+      "Restaurantes"
+    ],
+    [
+      "no-mar",
+      "Passeios no mar"
+    ],
+    [
+      "em-terra",
+      "Passeios em terra"
+    ]
+  ],
+  "places": [
+    {
+      "slug": "yoga-com-marina",
+      "name": "Yoga com Marina",
+      "category": "bem-estar",
+      "caption": "Uma manhã na orla",
+      "description": "Uma prática de yoga ao ar livre, com o som do mar e tempo para um café depois.",
+      "location": "Orla dos Ingleses",
+      "practical": "Aula para iniciantes, com agendamento.",
+      "point": [
+        42,
+        14
+      ],
+      "homes": [
+        "varanda-nos-ingleses",
+        "suite-da-restinga"
+      ],
+      "photos": [
+        "yoga",
+        "shore"
+      ]
+    },
+    {
+      "slug": "mesa-da-restinga",
+      "name": "Mesa da Restinga",
+      "category": "restaurantes",
+      "caption": "Ostras e pescados da estação",
+      "description": "Uma mesa perto da água, com ostras, limão e peixe da estação para dividir.",
+      "location": "Orla dos Ingleses",
+      "practical": "Cozinha de pescados. O cardápio varia com a pesca.",
+      "point": [
+        49,
+        56
+      ],
+      "homes": [
+        "varanda-nos-ingleses",
+        "terraco-da-costa"
+      ],
+      "photos": [
+        "oysters",
+        "table"
+      ]
+    },
+    {
+      "slug": "vela-da-costa",
+      "name": "Vela da Costa",
+      "category": "no-mar",
+      "caption": "A ilha vista da água",
+      "description": "Uma saída de veleiro para ver a costa, a vegetação e os morros da ilha de outro ângulo.",
+      "location": "Norte de Florianópolis",
+      "practical": "A saída depende das condições do mar. Confirme o ponto de encontro.",
+      "homes": [
+        "vila-da-brisa",
+        "refugio-do-mirante"
+      ],
+      "photos": [
+        "sail",
+        "coast"
+      ]
+    },
+    {
+      "slug": "caminhos-da-restinga",
+      "name": "Caminhos da Restinga",
+      "category": "em-terra",
+      "caption": "Entre a areia e a mata",
+      "description": "Um passeio guiado para reparar no caminho, da vegetação de restinga à beira do mar.",
+      "location": "Entorno das dunas",
+      "practical": "Combine o percurso e confirme o nível de esforço com o guia.",
+      "homes": [
+        "terraco-da-costa",
+        "suite-da-restinga"
+      ],
+      "photos": [
+        "dunes",
+        "trail"
+      ]
+    }
+  ]
+}
