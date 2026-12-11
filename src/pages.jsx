@@ -1,5 +1,8 @@
 import { categoryLabel, images, partners, stays } from "./content.js";
-import { PageIntro, PartnerCard, PhotoGallery, Picture, RouteLink, SectionHeading, StayCard } from "./components.jsx";
+import { Action, Picture, RouteLink } from "./design-system/atoms.jsx";
+import { PageIntro, PartnerCard, SectionHeading, StayCard } from "./design-system/molecules.jsx";
+import { PhotoGallery } from "./design-system/organisms.jsx";
+import { DetailTemplate } from "./design-system/templates.jsx";
 import { MapExplorer, StayGrid } from "./discovery.jsx";
 
 const placeExperiences = [
@@ -87,54 +90,44 @@ export function Home({ map }) {
 export function StayDetail({ stay }) {
   const nearby = stay.nearby.map((slug) => partners.find((partner) => partner.slug === slug)).filter(Boolean);
   return (
-    <>
-      <PageIntro eyebrow="Estadias nos Ingleses" title={stay.name}>{stay.description}</PageIntro>
-      <section className="section-width page-content detail-layout" aria-label="Sobre a estadia">
-        <PhotoGallery key={stay.slug} photos={stay.photos} name={stay.name} />
-        <aside className="detail-aside">
-          <h2>Sobre a estadia</h2>
-          <dl className="fact-list">
-            <div><dt>Capacidade</dt><dd>Até {stay.guests} hóspedes</dd></div>
-            <div><dt>Quartos</dt><dd>{stay.bedrooms} {stay.bedrooms === 1 ? "quarto" : "quartos"}</dd></div>
-            <div><dt>Formato</dt><dd>{stay.entire ? "Espaço inteiro" : "Suíte em espaço compartilhado"}</dd></div>
-            <div><dt>Localização</dt><dd>{stay.beachfront ? "Pé na areia" : "Região dos Ingleses"}</dd></div>
-          </dl>
-          <RouteLink className="button" to={`/busca?estadia=${stay.slug}`}>Consultar datas desta estadia</RouteLink>
-        </aside>
-      </section>
-      <section className="section-width page-content detail-related">
-        <SectionHeading eyebrow="Parceiros locais" title="O que fazer por perto." />
-        <div className="partner-grid partner-grid--pair">
-          {nearby.map((partner) => <PartnerCard key={partner.slug} partner={partner} />)}
-        </div>
-      </section>
-    </>
+    <DetailTemplate eyebrow="Estadias nos Ingleses" title={stay.name} description={stay.description}
+      galleryLabel="Sobre a estadia" gallery={<PhotoGallery key={stay.slug} photos={stay.photos} name={stay.name} />}
+      related={{ eyebrow: "Parceiros locais", title: "O que fazer por perto." }}
+      sidebar={<>
+        <h2>Sobre a estadia</h2>
+        <dl className="fact-list">
+          <div><dt>Capacidade</dt><dd>Até {stay.guests} hóspedes</dd></div>
+          <div><dt>Quartos</dt><dd>{stay.bedrooms} {stay.bedrooms === 1 ? "quarto" : "quartos"}</dd></div>
+          <div><dt>Formato</dt><dd>{stay.entire ? "Espaço inteiro" : "Suíte em espaço compartilhado"}</dd></div>
+          <div><dt>Localização</dt><dd>{stay.beachfront ? "Pé na areia" : "Região dos Ingleses"}</dd></div>
+        </dl>
+        <Action to={`/busca?estadia=${stay.slug}`}>Consultar datas desta estadia</Action>
+      </>}>
+      <div className="partner-grid partner-grid--pair">
+        {nearby.map((partner) => <PartnerCard key={partner.slug} partner={partner} />)}
+      </div>
+    </DetailTemplate>
   );
 }
 
 export function PartnerDetail({ partner }) {
   const nearby = partner.homes.map((slug) => stays.find((stay) => stay.slug === slug)).filter(Boolean);
   return (
-    <>
-      <PageIntro eyebrow={categoryLabel(partner.category)} title={partner.name}>{partner.description}</PageIntro>
-      <section className="section-width page-content detail-layout" aria-label="Sobre a experiência">
-        <PhotoGallery key={partner.slug} photos={partner.photos} name={partner.name} />
-        <aside className="detail-aside">
-          <h2>Antes de ir</h2>
-          <dl className="fact-list">
-            <div><dt>Onde encontrar</dt><dd>{partner.location}</dd></div>
-            <div><dt>Informações da experiência</dt><dd>{partner.practical}</dd></div>
-          </dl>
-          <RouteLink className="text-link" to={partner.point ? `/mapa?ponto=${partner.slug}` : "/mapa"}>Explorar o entorno</RouteLink>
-        </aside>
-      </section>
-      <section className="section-width page-content detail-related">
-        <SectionHeading eyebrow="Estadias nos Ingleses" title="Onde ficar na região." />
-        <div className="listing-grid listing-grid--pair">
-          {nearby.map((stay) => <StayCard key={stay.slug} stay={stay} />)}
-        </div>
-      </section>
-    </>
+    <DetailTemplate eyebrow={categoryLabel(partner.category)} title={partner.name} description={partner.description}
+      galleryLabel="Sobre a experiência" gallery={<PhotoGallery key={partner.slug} photos={partner.photos} name={partner.name} />}
+      related={{ eyebrow: "Estadias nos Ingleses", title: "Onde ficar na região." }}
+      sidebar={<>
+        <h2>Antes de ir</h2>
+        <dl className="fact-list">
+          <div><dt>Onde encontrar</dt><dd>{partner.location}</dd></div>
+          <div><dt>Informações da experiência</dt><dd>{partner.practical}</dd></div>
+        </dl>
+        <RouteLink className="text-link" to={partner.point ? `/mapa?ponto=${partner.slug}` : "/mapa"}>Explorar o entorno</RouteLink>
+      </>}>
+      <div className="listing-grid listing-grid--pair">
+        {nearby.map((stay) => <StayCard key={stay.slug} stay={stay} />)}
+      </div>
+    </DetailTemplate>
   );
 }
 
@@ -142,7 +135,7 @@ export function NotFound() {
   return (
     <div className="page-content">
       <PageIntro title="Página não encontrada." />
-      <div className="section-width"><RouteLink className="button" to="/">Ir para o início</RouteLink></div>
+      <div className="section-width"><Action to="/">Ir para o início</Action></div>
     </div>
   );
 }

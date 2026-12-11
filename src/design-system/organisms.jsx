@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { placePath } from "./navigation.js";
-import { categoryLabel, money } from "./content.js";
-
-export function RouteLink({ to, back, children, ...props }) {
-  return <a href={`#${to}`} data-back={back ? "" : undefined} {...props}>{children}</a>;
-}
-
-export function Picture({ picture, eager = false, ...props }) {
-  return <img src={picture.src} alt={picture.alt} loading={eager ? "eager" : "lazy"} draggable="false" {...props} />;
-}
+import { placePath } from "../navigation.js";
+import { Action, Picture, RouteLink } from "./atoms.jsx";
 
 const areaNames = {
   lugar: "O lugar",
@@ -116,12 +108,12 @@ export function SiteHeader({ route, home = false, area, booking = true }) {
             ))}
             {booking && (
               <div className="mobile-nav-actions">
-                <RouteLink className="button" to="/busca" aria-current={current("busca")}>Consultar datas</RouteLink>
+                <Action to="/busca" aria-current={current("busca")}>Consultar datas</Action>
               </div>
             )}
           </nav>
           <div className={booking ? "header-actions" : "header-actions header-actions--mobile"}>
-            {booking && <RouteLink className="button button--header" to="/busca" aria-current={current("busca")}>Consultar datas</RouteLink>}
+            {booking && <Action className="button--header" to="/busca" aria-current={current("busca")}>Consultar datas</Action>}
             <button type="button" ref={menuButton} className="menu-trigger" aria-expanded={open} aria-controls="site-menu"
               onClick={(event) => {
                 setOpen(!open);
@@ -136,57 +128,6 @@ export function SiteHeader({ route, home = false, area, booking = true }) {
         </div>
       </header>
     </div>
-  );
-}
-
-export function SectionHeading({ eyebrow, title, action, children }) {
-  return (
-    <div className="section-heading">
-      <div>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2>{title}</h2>
-        {children && <p className="section-intro">{children}</p>}
-      </div>
-      {action}
-    </div>
-  );
-}
-
-export function PageIntro({ eyebrow, title, children, className = "" }) {
-  return (
-    <div className={`page-intro section-width ${className}`.trim()}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h1 tabIndex={-1} data-route-heading>{title}</h1>
-      {children && <p className="section-intro">{children}</p>}
-    </div>
-  );
-}
-
-export function StayCard({ stay, nights }) {
-  const roomLabel = stay.bedrooms === 1 ? "quarto" : "quartos";
-  return (
-    <RouteLink to={`/estadias/${stay.slug}`} className="listing">
-      <div className="listing__photo"><Picture picture={stay.photos[0]} /></div>
-      <div className="listing__body">
-        <h3>{stay.name}</h3>
-        <p>{stay.caption}</p>
-        <p className="listing__meta">Até {stay.guests} hóspedes · {stay.bedrooms} {roomLabel}{stay.beachfront ? " · Pé na areia" : ""}</p>
-        {nights > 0 && <p className="result-price">{money(stay.rate * nights)} <span>por {nights} {nights === 1 ? "noite" : "noites"}</span></p>}
-      </div>
-    </RouteLink>
-  );
-}
-
-export function PartnerCard({ partner }) {
-  return (
-    <RouteLink to={`/parceiros/${partner.slug}`} className="listing listing--partner">
-      <div className="listing__photo"><Picture picture={partner.photos[0]} /></div>
-      <div className="listing__body">
-        <p className="eyebrow">{categoryLabel(partner.category)}</p>
-        <h3>{partner.name}</h3>
-        <p>{partner.caption}</p>
-      </div>
-    </RouteLink>
   );
 }
 
@@ -214,7 +155,7 @@ export function PhotoGallery({ photos, name }) {
   );
 }
 
-export function Footer() {
+export function Footer({ preview = false }) {
   return (
     <footer className="site-footer">
       <div className="section-width site-footer__inner">
@@ -226,6 +167,7 @@ export function Footer() {
           <RouteLink to="/estadias">Estadias</RouteLink>
           <RouteLink to="/parceiros">Experiências</RouteLink>
           <RouteLink to="/mapa">Mapa do entorno</RouteLink>
+          {!preview && <RouteLink to="/configuracao" className="footer-settings">Configuração de design</RouteLink>}
         </nav>
         <p>Apresentação de conceito. Estadias, parceiros e disponibilidade ilustrativos.</p>
       </div>

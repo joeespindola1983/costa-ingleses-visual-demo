@@ -1,22 +1,29 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { initialSearch, mapPlaces, partners, stays } from "./content.js";
-import { Footer, SiteHeader } from "./components.jsx";
+import { SiteTemplate } from "./design-system/templates.jsx";
+import { DesignStudio } from "./design-system/studio.jsx";
+import { Specimens } from "./design-system/specimens.jsx";
+import { applyTheme, initialTheme } from "./design-system/theme.js";
 import { MapPage, PartnersPage, SearchPage, StaysPage } from "./discovery.jsx";
 import { Home, NotFound, PartnerDetail, StayDetail } from "./pages.jsx";
 import { useHomeScroll } from "./home-scroll.js";
 import { useNavigation } from "./navigation.js";
 import "./styles.css";
 
+const preview = window.parent !== window && new URLSearchParams(location.search).get("previa") === "design";
+
 function App() {
   const { path, handleLink } = useNavigation();
   const [criteria, updateCriteria] = useState(initialSearch);
   const [submitted, setSubmitted] = useState(null);
   const [mapState, updateMap] = useState({ layers: { estadias: true, parceiros: true }, selected: "" });
+  const [theme, setTheme] = useState(initialTheme);
   const [pathname, query] = path.split("?");
   const [, section, slug, extra] = pathname.split("/");
   const params = new URLSearchParams(query);
   const home = pathname === "/";
+  const studio = !preview && pathname === "/configuracao";
   const selectedStay = stays.find((stay) => stay.slug === slug);
   const selectedPartner = partners.find((partner) => partner.slug === slug);
   const requestedPoint = mapPlaces.find((point) => point.slug === params.get("ponto"));
@@ -24,8 +31,12 @@ function App() {
 
   useHomeScroll(home);
 
+  useLayoutEffect(() => {
+    if (!preview) applyTheme(document.documentElement, studio ? initialTheme : theme);
+  }, [studio, theme]);
+
   useEffect(() => {
-    const titles = { mapa: "Mapa do entorno", estadias: "Estadias", busca: "Consulte suas datas", parceiros: "Experiências" };
+    const titles = { mapa: "Mapa do entorno", estadias: "Estadias", busca: "Consulte suas datas", parceiros: "Experiências", configuracao: "Laboratório de design" };
     const title = selectedStay?.name ?? selectedPartner?.name ?? titles[section];
     document.title = title ? `${title} · Costa dos Ingleses` : "Costa dos Ingleses · Florianópolis";
   }, [section, selectedStay, selectedPartner]);
@@ -43,6 +54,8 @@ function App() {
 
   let page = <NotFound />;
   if (home) page = <Home map={map} />;
+  else if (studio) page = <DesignStudio theme={theme} setTheme={setTheme} />;
+  else if (preview && section === "amostras" && ["atomos", "moleculas"].includes(slug)) page = <Specimens type={slug} />;
   else if (!slug && section === "mapa") page = <MapPage {...map} />;
   else if (!slug && section === "busca") {
     page = <SearchPage criteria={criteria} updateCriteria={updateCriteria} submitted={submitted}
@@ -56,12 +69,7 @@ function App() {
   }
 
   return (
-    <div className="site" onClick={handleLink}>
-      <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
-      <SiteHeader route={path} home={home} area={section} booking={section !== "busca"} />
-      <main id="conteudo" tabIndex={-1}>{page}</main>
-      <Footer />
-    </div>
+    <SiteTemplate path={path} area={section} home={home} preview={preview} onNavigate={handleLink}>{page}</SiteTemplate>
   );
 }
 

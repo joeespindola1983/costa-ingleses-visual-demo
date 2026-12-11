@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { calendarDate, findStays, mapPlaces, nightCount, partnerCategories, partners, stays } from "./content.js";
-import { PageIntro, PartnerCard, Picture, RouteLink, SectionHeading, StayCard } from "./components.jsx";
+import { Action, Picture, RouteLink } from "./design-system/atoms.jsx";
+import { PageIntro, PartnerCard, SectionHeading, StayCard } from "./design-system/molecules.jsx";
+import { scrollToContent } from "./navigation.js";
 import mapImage from "./assets/mapa-ingleses.svg";
 
 export function StayGrid({ items, nights, gallery = false }) {
@@ -19,7 +21,7 @@ export function StaysPage() {
       </PageIntro>
       <section className="section-width page-content" aria-label="Apartamentos da Costa dos Ingleses">
         <StayGrid items={stays} gallery />
-        <div className="page-action"><RouteLink className="button" to="/busca">Consultar datas</RouteLink></div>
+        <div className="page-action"><Action to="/busca">Consultar datas</Action></div>
       </section>
     </>
   );
@@ -236,7 +238,7 @@ function SearchForm({ criteria, updateCriteria, onSearch }) {
       onChange={() => { if (error) setError(""); }}>
       <div className="stay-form__basics">
         <SearchFields criteria={criteria} updateCriteria={updateCriteria} />
-        <button className="button" type="submit">Buscar estadias</button>
+        <Action type="submit">Buscar estadias</Action>
       </div>
       <fieldset className="advanced-filters">
         <legend>Preferências da estadia</legend>
@@ -277,10 +279,9 @@ export function SearchPage({ criteria, updateCriteria, submitted, onSearch, sele
   function showResults() {
     onSearch(selected?.slug);
     if (matchMedia("(max-width: 610px)").matches) {
-      requestAnimationFrame(() => resultsRegion.current?.scrollIntoView({
-        block: "start",
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      }));
+      requestAnimationFrame(() => {
+        scrollToContent(resultsRegion.current, matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
+      });
     }
   }
 

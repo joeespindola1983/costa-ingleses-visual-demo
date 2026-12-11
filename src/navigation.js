@@ -9,8 +9,15 @@ function readPath() {
 const areas = ["/", "/estadias", "/parceiros", "/mapa", "/busca"];
 export const placePath = "/?secao=o-lugar";
 
+export function scrollToContent(element, behavior) {
+  if (!element) return;
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+  window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - padding - margin, behavior });
+}
+
 function showPlace() {
-  document.getElementById("o-lugar")?.scrollIntoView({ block: "start", behavior: "instant" });
+  scrollToContent(document.getElementById("o-lugar"), "instant");
 }
 
 function areaPosition(path) {
@@ -130,10 +137,7 @@ export function useNavigation() {
       if (!destination) return;
       event.preventDefault();
       if (link.classList.contains("skip-link")) destination.focus({ preventScroll: true });
-      destination.scrollIntoView({
-        block: "start",
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
+      scrollToContent(destination, matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
     }
   }
 

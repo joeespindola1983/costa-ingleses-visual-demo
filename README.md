@@ -15,6 +15,12 @@ Protótipo React para o cliente avaliar a linguagem visual, a navegação entre 
 - `public/media/estadias/` contém as imagens WebP do catálogo. A galeria usa os arquivos locais.
 - `src/data/parceiros.json` reúne os parceiros e categorias ilustrativos. A disponibilidade, as relações de proximidade e os pontos no mapa são demonstrativos.
 
+## Laboratório de design
+
+Abra **Configuração de design** no rodapé ou vá a `#/configuracao`. O laboratório parte do visual original e organiza os controles em Tema, Átomos, Moléculas, Organismos e Templates. A prévia renderiza as páginas e os componentes do próprio demo em tamanhos de desktop e celular. **Ver o site** aplica as mudanças à navegação na mesma aba. Use **Restaurar visual inicial** para recomeçar. Recarregar a aba também restaura o preset.
+
+Os tokens, átomos, moléculas, organismos compartilhados e templates ficam em `src/design-system/`. As páginas e os módulos do catálogo continuam usando esses componentes na navegação principal.
+
 ## Executar e publicar
 
 Requer Node.js 22.12 ou superior.
