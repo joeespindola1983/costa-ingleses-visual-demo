@@ -7,7 +7,7 @@ import { Specimens } from "./design-system/specimens.jsx";
 import { applyTheme, initialTheme } from "./design-system/theme.js";
 import { homeLayoutMessage, initialHomeLayout, isHomeLayout, sameHomeLayout } from "./design-system/home-layout.js";
 import { initialCover, sameCover, validCoverCopy, validCoverMedia } from "./design-system/cover.js";
-import { MapPage, PartnersPage, SearchPage, StaysPage } from "./discovery.jsx";
+import { ExperiencesSection, MapSection, SearchPage, StaysSection } from "./discovery.jsx";
 import { Home, NotFound, PartnerDetail, StayDetail } from "./pages.jsx";
 import { useHomeScroll } from "./home-scroll.js";
 import { useNavigation } from "./navigation.js";
@@ -68,15 +68,15 @@ function App({ previewLayout = initialHomeLayout, previewCover = initialCover })
   else if (studio) page = <DesignStudio theme={theme} setTheme={setTheme} homeLayout={homeLayout} setHomeLayout={setHomeLayout}
     cover={cover} setCover={setCover} />;
   else if (preview && section === "amostras" && ["atomos", "moleculas"].includes(slug)) page = <Specimens type={slug} />;
-  else if (!slug && section === "mapa") page = <MapPage {...map} />;
+  else if (!slug && section === "mapa") page = <MapSection map={map} expanded />;
   else if (!slug && section === "busca") {
     page = <SearchPage key={path} criteria={criteria} updateCriteria={updateCriteria} submitted={submitted}
       onSearch={search} selectedStay={params.get("estadia")} />;
   } else if (section === "estadias" && !extra) {
-    if (!slug) page = <StaysPage />;
+    if (!slug) page = <StaysSection expanded />;
     else if (selectedStay) page = <StayDetail key={slug} stay={selectedStay} />;
   } else if (section === "parceiros" && !extra) {
-    if (!slug) page = <PartnersPage />;
+    if (!slug) page = <ExperiencesSection expanded />;
     else if (selectedPartner) page = <PartnerDetail key={slug} partner={selectedPartner} />;
   }
 

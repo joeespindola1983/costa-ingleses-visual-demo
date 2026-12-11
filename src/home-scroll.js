@@ -14,7 +14,9 @@ function sectionPositions(sections) {
   return sections.map((section) => {
     const box = section.getBoundingClientRect();
     const start = Math.max(0, Math.min(maximum, window.scrollY + box.top - inset));
-    const end = Math.max(start, Math.min(maximum, window.scrollY + box.bottom - visibleBottom));
+    // Let the next gesture leave the cover once its content fits, including with Safari's toolbar open.
+    const content = section.querySelector(".hero__content")?.getBoundingClientRect() ?? box;
+    const end = Math.max(start, Math.min(maximum, window.scrollY + content.bottom - visibleBottom));
     return { start, end };
   });
 }

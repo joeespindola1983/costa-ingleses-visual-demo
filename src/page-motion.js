@@ -1,7 +1,6 @@
 const travel = "cubic-bezier(.45, 0, .22, 1)";
 const slideTime = 540;
 const expansionTime = 620;
-const settleTime = 140;
 
 function layer(name) {
   const element = document.createElement("div");
@@ -47,7 +46,7 @@ function mount(site, display, overlay) {
   overlay.inert = true;
   document.body.append(overlay);
   site.inert = true;
-  document.documentElement.dataset.siteMotion = "";
+  document.documentElement.dataset.siteMotion = overlay.dataset.motion;
 
   function finish() {
     if (stopped) return;
@@ -97,23 +96,6 @@ export function slidePage(site, direction, display) {
   return { cancel: motion.cancel, finished: motion.done() };
 }
 
-function headingCopy(heading, box, section) {
-  const shell = layer("section-heading motion-heading");
-  Object.assign(shell.style, {
-    top: `${box.top}px`, left: `${box.left}px`, width: `${box.width}px`,
-    color: getComputedStyle(section).color,
-  });
-  const copy = heading.cloneNode(true);
-  const eyebrow = copy.querySelector(".eyebrow");
-  const description = copy.querySelector(".section-intro");
-  const sourceEyebrow = heading.querySelector(".eyebrow");
-  const sourceDescription = heading.querySelector(".section-intro");
-  if (eyebrow && sourceEyebrow) eyebrow.style.color = getComputedStyle(sourceEyebrow).color;
-  if (description && sourceDescription) description.style.color = getComputedStyle(sourceDescription).color;
-  shell.append(copy);
-  return shell;
-}
-
 export function expandSection(site, section, display) {
   const height = window.innerHeight;
   const width = document.documentElement.clientWidth;
@@ -134,44 +116,47 @@ export function expandSection(site, section, display) {
 
   const panel = layer("motion-panel");
   panel.style.backgroundColor = getComputedStyle(section).backgroundColor;
-  const content = copyAt(section, box);
-  content.classList.add("motion-preview");
-  const oldHeading = section.querySelector(".section-heading > div");
-  const headingBox = oldHeading?.getBoundingClientRect();
-  const heading = oldHeading && headingCopy(oldHeading, headingBox, section);
-  if (heading) content.querySelector(".section-heading > div").style.visibility = "hidden";
-  panel.append(content);
-  if (heading) panel.append(heading);
   overlay.append(panel);
 
-  const motion = mount(site, display, overlay);
-  const landing = site.querySelector(".page-intro");
-  const landingHeading = landing?.querySelector(".eyebrow, h1");
-  const destination = landingHeading?.getBoundingClientRect();
-  const shift = headingBox && destination ? destination.top - headingBox.top : -top;
-  const timing = { duration: expansionTime, easing: travel, fill: "both" };
-  const inset = `inset(${top}px ${Math.max(0, width - box.right)}px ${bottom}px ${Math.max(0, box.left)}px)`;
-
-  motion.play(panel, [{ clipPath: inset }, { clipPath: "inset(0px)" }], timing);
-  if (upper) motion.play(upper, [{ transform: "translateY(0)" }, { transform: `translateY(${-top}px)` }], timing);
-  if (lower) motion.play(lower, [{ transform: "translateY(0)" }, { transform: `translateY(${bottom}px)` }], timing);
-  motion.play(content, [
-    { transform: "translateY(0)" },
-    { transform: `translateY(${shift}px)` },
-  ], timing);
-  motion.play(content, [
-    { opacity: 1 }, { opacity: 1, offset: .59 }, { opacity: 0 },
-  ], { ...timing, easing: "linear" });
-
-  if (heading && destination) {
-    motion.play(heading, [
-      { transform: "translate(0, 0)" },
-      { transform: `translate(${destination.left - headingBox.left}px, ${shift}px)` },
-    ], timing);
+  const parts = new Map();
+  for (const element of section.querySelectorAll("[data-expand-part]")) {
+    const bounds = element.getBoundingClientRect();
+    if (bounds.width && bounds.height) parts.set(element.dataset.expandPart, bounds);
   }
 
-  motion.play(overlay, [{ opacity: 1 }, { opacity: 0 }], {
-    duration: settleTime, delay: expansionTime, easing: "ease-out", fill: "forwards",
-  });
+  const motion = mount(site, display, overlay);
+  const landing = site.querySelector("[data-expanded-section]");
+  if (!landing) {
+    motion.cancel();
+    return null;
+  }
+
+  const bounds = landing.getBoundingClientRect();
+  const left = Math.max(0, box.left);
+  const right = Math.min(width, box.right);
+  const timing = { duration: expansionTime, easing: travel, fill: "both" };
+  const panelInset = `inset(${top}px ${width - right}px ${bottom}px ${left}px)`;
+  const landingInset = `inset(${top - bounds.top}px ${bounds.right - right}px ${bounds.bottom - height + bottom}px ${left - bounds.left}px)`;
+
+  motion.play(panel, [{ clipPath: panelInset }, { clipPath: "inset(0px)" }], timing);
+  motion.play(landing, [{ clipPath: landingInset }, { clipPath: "inset(0px)" }], timing);
+  if (upper) motion.play(upper, [{ transform: "translateY(0)" }, { transform: `translateY(${-top}px)` }], timing);
+  if (lower) motion.play(lower, [{ transform: "translateY(0)" }, { transform: `translateY(${bottom}px)` }], timing);
+
+  // Move the real destination elements from their positions in the home section.
+  for (const element of landing.querySelectorAll("[data-expand-part], [data-expand-reveal]")) {
+    const previous = parts.get(element.dataset.expandPart);
+    if (previous) {
+      const current = element.getBoundingClientRect();
+      const x = previous.left - current.left;
+      const y = previous.top - current.top;
+      if (x || y) motion.play(element, [{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }], timing);
+    } else {
+      motion.play(element, [{ opacity: 0 }, { opacity: 1 }], {
+        duration: 230, delay: expansionTime - 230, easing: "ease-out", fill: "backwards",
+      });
+    }
+  }
+
   return { cancel: motion.cancel, finished: motion.done() };
 }

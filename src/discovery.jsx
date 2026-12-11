@@ -5,49 +5,59 @@ import { PageIntro, PartnerCard, SectionHeading, StayCard } from "./design-syste
 import { scrollToContent } from "./navigation.js";
 import mapImage from "./assets/mapa-ingleses.svg";
 
-export function StayGrid({ items, nights, gallery = false }) {
+export function StayGrid({ items, nights }) {
   return (
-    <div className={`listing-grid${gallery ? " shared-stays" : ""}`}>
+    <div className="listing-grid">
       {items.map((stay) => <StayCard key={stay.slug} stay={stay} nights={nights} />)}
     </div>
   );
 }
 
-export function StaysPage() {
+const featuredStays = stays.filter(({ featured }) => featured);
+const fullStayGallery = [...featuredStays, ...stays.filter(({ featured }) => !featured)];
+
+export function StaysSection({ expanded = false }) {
   return (
-    <>
-      <PageIntro eyebrow="Estadias nos Ingleses" title="Onde ficar.">
-        Uma varanda para o café, uma sala para juntar a família e o mar como parte do dia.
-      </PageIntro>
-      <section className="section-width page-content" aria-label="Apartamentos da Costa dos Ingleses">
-        <StayGrid items={stays} gallery />
-        <div className="page-action"><Action to="/busca">Consultar datas</Action></div>
-      </section>
-    </>
+    <section className="home-section home-section--stays" id="estadias" aria-label="Apartamentos da Costa dos Ingleses"
+      data-home-area={expanded ? undefined : "estadias"} data-expand-to={expanded ? undefined : "/estadias"}
+      data-expanded-section={expanded ? "" : undefined}>
+      <div className="section-width">
+        <SectionHeading eyebrow="Estadias" title="Onde ficar." pageTitle={expanded}
+          action={!expanded && <RouteLink className="text-link" to="/estadias" id="ver-estadias">Ver todas as estadias</RouteLink>}>
+          Da primeira luz na varanda ao último mergulho do dia.
+        </SectionHeading>
+        <StayGrid items={expanded ? fullStayGallery : featuredStays} />
+        {expanded && <div className="page-action" data-expand-reveal><Action to="/busca">Consultar datas</Action></div>}
+      </div>
+    </section>
   );
 }
 
-export function PartnersPage() {
+export function ExperiencesSection({ expanded = false }) {
   const [category, setCategory] = useState("todos");
-  const visible = category === "todos" ? partners : partners.filter((partner) => partner.category === category);
+  const visible = !expanded ? partners.slice(0, 3) : category === "todos" ? partners
+    : partners.filter((partner) => partner.category === category);
   return (
-    <>
-      <PageIntro eyebrow="Parceiros locais" title="Quem faz a ilha.">
-        Conheça quem recebe, cozinha e conduz os passeios no norte de Florianópolis.
-      </PageIntro>
-      <section className="section-width page-content">
-        <div className="category-list" role="group" aria-label="Categorias de parceiros">
+    <section className="home-section" id="experiencias" aria-label="Experiências com parceiros locais"
+      data-home-area={expanded ? undefined : "parceiros"} data-expand-to={expanded ? undefined : "/parceiros"}
+      data-expanded-section={expanded ? "" : undefined}>
+      <div className="section-width">
+        <SectionHeading eyebrow="Parceiros locais" title="Quem faz a ilha." pageTitle={expanded}
+          action={!expanded && <RouteLink className="text-link" to="/parceiros" id="ver-parceiros">Explorar experiências</RouteLink>}>
+          Gente da ilha conduzindo a prática, preparando a mesa e mostrando o caminho.
+        </SectionHeading>
+        {expanded && <div className="category-list experience-filters" role="group" aria-label="Categorias de parceiros" data-expand-reveal>
           {[["todos", "Todos"], ...partnerCategories].map(([key, label]) => (
             <button type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>
               {label}
             </button>
           ))}
-        </div>
-        <div className="partner-grid">
+        </div>}
+        <div className="partner-grid experience-gallery">
           {visible.map((partner) => <PartnerCard key={partner.slug} partner={partner} />)}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 
@@ -127,7 +137,7 @@ export function MapExplorer({ mapState, updateMap }) {
   }
 
   return (
-    <div className={`map-explorer${selectedPlace ? " map-explorer--selected" : ""}${noAnimation ? " map-explorer--instant" : ""}`}
+    <div data-expand-part="map" className={`map-explorer${selectedPlace ? " map-explorer--selected" : ""}${noAnimation ? " map-explorer--instant" : ""}`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && selectedPlace && !event.defaultPrevented) closePlace();
       }}>
@@ -187,11 +197,16 @@ export function MapExplorer({ mapState, updateMap }) {
   );
 }
 
-export function MapPage(props) {
+export function MapSection({ map, expanded = false }) {
   return (
-    <section className="map-area" aria-label="Mapa do entorno">
-      <PageIntro title="Tudo por perto." />
-      <MapExplorer {...props} />
+    <section className="map-area" id="mapa" aria-label="Mapa do entorno"
+      data-home-area={expanded ? undefined : "mapa"} data-expand-to={expanded ? undefined : "/mapa"}
+      data-expanded-section={expanded ? "" : undefined}>
+      <div className="section-width">
+        <SectionHeading title="Tudo por perto." pageTitle={expanded}
+          action={!expanded && <RouteLink className="text-link" to="/mapa" id="abrir-mapa">Expandir mapa</RouteLink>} />
+      </div>
+      <MapExplorer {...map} />
     </section>
   );
 }

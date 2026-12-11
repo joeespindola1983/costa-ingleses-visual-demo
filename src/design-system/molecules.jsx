@@ -1,12 +1,13 @@
 import { categoryLabel, money } from "../content.js";
 import { Eyebrow, Picture, RouteLink } from "./atoms.jsx";
 
-export function SectionHeading({ eyebrow, title, action, children }) {
+export function SectionHeading({ eyebrow, title, action, pageTitle = false, children }) {
+  const Heading = pageTitle ? "h1" : "h2";
   return (
     <div className="section-heading">
-      <div>
+      <div data-expand-part="heading">
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h2>{title}</h2>
+        <Heading tabIndex={pageTitle ? -1 : undefined} data-route-heading={pageTitle ? "" : undefined}>{title}</Heading>
         {children && <p className="section-intro">{children}</p>}
       </div>
       {action}
@@ -26,7 +27,7 @@ export function PageIntro({ eyebrow, title, children, className = "" }) {
 
 function ListingCard({ to, picture, title, caption, eyebrow, children }) {
   return (
-    <RouteLink to={to} className={eyebrow ? "listing listing--partner" : "listing"}>
+    <RouteLink to={to} data-expand-part={to} className={eyebrow ? "listing listing--partner" : "listing"}>
       <div className="listing__photo"><Picture picture={picture} /></div>
       <div className="listing__body">
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}

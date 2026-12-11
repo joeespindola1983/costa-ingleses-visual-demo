@@ -1,10 +1,10 @@
 import { categoryLabel, images, partners, stays } from "./content.js";
 import { Action, Picture, RouteLink } from "./design-system/atoms.jsx";
-import { PageIntro, PartnerCard, SectionHeading, StayCard } from "./design-system/molecules.jsx";
+import { PageIntro, PartnerCard, StayCard } from "./design-system/molecules.jsx";
 import { PhotoGallery } from "./design-system/organisms.jsx";
 import { DetailTemplate } from "./design-system/templates.jsx";
 import { coverEditMessage, coverLink } from "./design-system/cover.js";
-import { MapExplorer, StayGrid } from "./discovery.jsx";
+import { ExperiencesSection, MapSection, StaysSection } from "./discovery.jsx";
 
 const placeExperiences = [
   {
@@ -78,54 +78,12 @@ function PlaceBlock() {
   );
 }
 
-function StaysBlock() {
-  return (
-  <section className="home-section home-section--stays" id="estadias" data-home-area="estadias" data-expand-to="/estadias">
-    <div className="section-width">
-      <SectionHeading eyebrow="Estadias" title="Onde ficar."
-        action={<RouteLink className="text-link" to="/estadias" id="ver-estadias">Ver todas as estadias</RouteLink>}>
-        Da primeira luz na varanda ao último mergulho do dia.
-      </SectionHeading>
-      <StayGrid items={stays.filter(({ featured }) => featured)} gallery />
-    </div>
-  </section>
-  );
-}
-
-function ExperiencesBlock() {
-  return (
-  <section className="home-section" id="experiencias" data-home-area="parceiros" data-expand-to="/parceiros">
-    <div className="section-width">
-      <SectionHeading eyebrow="Parceiros locais" title="Quem faz a ilha."
-        action={<RouteLink className="text-link" to="/parceiros" id="ver-parceiros">Explorar experiências</RouteLink>}>
-        Gente da ilha conduzindo a prática, preparando a mesa e mostrando o caminho.
-      </SectionHeading>
-      <div className="partner-grid">
-        {partners.map((partner) => <PartnerCard key={partner.slug} partner={partner} />)}
-      </div>
-    </div>
-  </section>
-  );
-}
-
-function MapBlock({ map }) {
-  return (
-  <section className="map-area" id="mapa" data-home-area="mapa" data-expand-to="/mapa">
-    <div className="section-width">
-      <SectionHeading title="Tudo por perto."
-        action={<RouteLink className="text-link" to="/mapa" id="abrir-mapa">Expandir mapa</RouteLink>} />
-    </div>
-    <MapExplorer {...map} />
-  </section>
-  );
-}
-
 const blockComponents = {
   inicio: CoverBlock,
   lugar: PlaceBlock,
-  estadias: StaysBlock,
-  parceiros: ExperiencesBlock,
-  mapa: MapBlock,
+  estadias: StaysSection,
+  parceiros: ExperiencesSection,
+  mapa: MapSection,
 };
 
 export function Home({ map, blocks, cover, previewCoverEditor }) {

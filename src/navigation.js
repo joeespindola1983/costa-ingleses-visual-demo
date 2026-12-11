@@ -125,7 +125,15 @@ export function useNavigation() {
       event.preventDefault();
       const next = href.slice(1);
       const section = link.closest("[data-expand-to]");
-      const source = section?.dataset.expandTo === next ? section : undefined;
+      let source = section?.dataset.expandTo === next ? section : undefined;
+      if (!source && link.closest("#site-menu")) {
+        const viewportCenter = window.innerHeight / 2;
+        source = [...document.querySelectorAll("main [data-expand-to]")].find((block) => {
+          if (block.dataset.expandTo !== next) return false;
+          const { top, bottom } = block.getBoundingClientRect();
+          return top <= viewportCenter && bottom >= viewportCenter;
+        });
+      }
       navigate(next, {
         back: link.hasAttribute("data-back"),
         homeTop: link.hasAttribute("data-home-top"),
