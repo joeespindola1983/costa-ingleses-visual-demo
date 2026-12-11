@@ -85,6 +85,49 @@
 .studio-range output { font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
 .studio-range input { width: 100%; margin: 0; accent-color: var(--ink); }
 
+.home-editor { padding-block: .35rem .7rem; border-bottom: 1px solid var(--line); }
+.home-editor h3 { font-size: 1.55rem; }
+.home-editor > p:not(.visually-hidden) { margin-top: .35rem; color: var(--muted); font-size: .82rem; }
+.home-editor__list { display: grid; gap: .35rem; margin-block: .75rem 0; padding: 0; list-style: none; }
+.home-editor__list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .28rem;
+  min-height: 2.85rem;
+  padding-inline-end: .25rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.home-editor__list li[data-dragging] { border-color: var(--ink); background: var(--sand); }
+.home-editor__list li[data-disabled] label { color: var(--muted); }
+.home-editor__handle {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  align-self: stretch;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+[data-dragging] .home-editor__handle { cursor: grabbing; color: var(--ink); }
+.home-editor__list label { display: flex; align-items: center; gap: .35rem; min-height: 2.65rem; font-size: .8rem; cursor: pointer; }
+.home-editor__list input { flex: 0 0 auto; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.home-editor__arrows { display: flex; gap: .15rem; }
+.home-editor__arrows button {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.home-editor__arrows button:disabled { opacity: .35; }
+.home-editor__arrows button:hover:not(:disabled) { background: var(--sand); }
+
 .studio-preview {
   position: sticky;
   top: calc(var(--compact-header-height) + .75rem);

@@ -21,6 +21,8 @@ Abra **Configuração de design** no rodapé ou vá a `#/configuracao`. O labora
 
 Os tokens, átomos, moléculas, organismos compartilhados e templates ficam em `src/design-system/`. As páginas e os módulos do catálogo continuam usando esses componentes na navegação principal.
 
+Em **Templates → Home**, arraste os blocos pela alça ou use as setas para mudar a ordem. Marque quais aparecem no site. A nova montagem aparece na prévia e em **Ver o site** na mesma aba. O preset repõe os blocos e a ordem original.
+
 ## Executar e publicar
 
 Requer Node.js 22.12 ou superior.

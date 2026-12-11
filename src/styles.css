@@ -363,14 +363,16 @@ h3 { font-size: calc(clamp(1.95rem, 3.6vw, 3.15rem) * var(--title-scale)); }
     linear-gradient(0deg, #0a2222ba, transparent 70%);
 }
 
-.hero h1 {
+.hero:not(:first-child) { min-height: min(var(--hero-height), calc(100dvh - var(--compact-header-height))); }
+
+.hero__content :is(h1, h2) {
   margin: .65rem 0 .9rem;
   font-size: calc(clamp(4.25rem, 9.7vw, 10.1rem) * var(--title-scale));
   letter-spacing: -.025em;
   line-height: .86;
 }
 
-.hero h1 em { font-weight: 400; }
+.hero__content :is(h1, h2) em { font-weight: 400; }
 .hero__content > p:not(.eyebrow) { font-size: calc(clamp(1.02rem, 1.64vw, 1.28rem) * var(--body-scale)); }
 .hero__content .text-link { margin-top: .82rem; }
 
@@ -889,7 +891,7 @@ h3 { font-size: calc(clamp(1.95rem, 3.6vw, 3.15rem) * var(--title-scale)); }
 @media (max-width: 610px) {
   :root { --section: calc(clamp(2.6rem, 7vw, 3.4rem) * var(--section-space)); }
   .hero { padding-bottom: max(4.2rem, env(safe-area-inset-bottom)); }
-  .hero h1 { font-size: calc(clamp(3.65rem, 14.5vw, 6.7rem) * var(--title-scale)); }
+  .hero__content :is(h1, h2) { font-size: calc(clamp(3.65rem, 14.5vw, 6.7rem) * var(--title-scale)); }
   .hero__image { object-position: 58% center; }
   .hero__veil { background: linear-gradient(0deg,#0d2726dd,#142b2645 73%,#10242738); }
   .place-section { grid-template-columns: 1fr; }

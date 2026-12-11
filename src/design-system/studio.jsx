@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { stays } from "../content.js";
 import { Action } from "./atoms.jsx";
+import { HomeEditor } from "./home-editor.jsx";
+import { homeLayoutMessage, initialHomeLayout, sameHomeLayout } from "./home-layout.js";
 import { applyTheme, bodyFonts, colors, initialTheme, titleFonts } from "./theme.js";
 import "./studio.css";
 
@@ -40,7 +42,7 @@ function FontSelect({ label, value, options, onChange }) {
   );
 }
 
-function Preview({ theme, route, device }) {
+function Preview({ theme, homeLayout, route, device }) {
   const host = useRef(null);
   const frame = useRef(null);
   const [available, setAvailable] = useState(0);
@@ -57,9 +59,10 @@ function Preview({ theme, route, device }) {
   function updatePreview() {
     const root = frame.current?.contentDocument?.documentElement;
     if (root) applyTheme(root, theme);
+    frame.current?.contentWindow?.postMessage({ type: homeLayoutMessage, layout: homeLayout }, location.origin);
   }
 
-  useLayoutEffect(updatePreview, [theme]);
+  useLayoutEffect(updatePreview, [theme, homeLayout]);
   const url = new URL(location.pathname, location.origin);
   url.search = "?previa=design&animacao=off";
   url.hash = route;
@@ -74,13 +77,13 @@ function Preview({ theme, route, device }) {
   );
 }
 
-export function DesignStudio({ theme, setTheme }) {
+export function DesignStudio({ theme, setTheme, homeLayout, setHomeLayout }) {
   const [layer, setLayer] = useState("tema");
   const [organism, setOrganism] = useState(organisms[0][0]);
   const [template, setTemplate] = useState(templates[0][0]);
   const [device, setDevice] = useState(() => matchMedia("(max-width: 760px)").matches ? "mobile" : "desktop");
   const active = layers[layer];
-  const changed = Object.keys(initialTheme).some((key) => theme[key] !== initialTheme[key]);
+  const changed = !sameHomeLayout(homeLayout, initialHomeLayout) || Object.keys(initialTheme).some((key) => theme[key] !== initialTheme[key]);
   const route = layer === "organismos" ? organism : layer === "templates" ? template : active.route;
 
   const update = (key, value) => setTheme((current) => ({ ...current, [key]: value }));
@@ -99,7 +102,7 @@ export function DesignStudio({ theme, setTheme }) {
         </div>
         <div className="studio-heading__actions">
           <button type="button" className="text-link" disabled={!changed}
-            onClick={() => setTheme(initialTheme)}>Restaurar visual inicial</button>
+            onClick={() => { setTheme(initialTheme); setHomeLayout(initialHomeLayout); }}>Restaurar visual inicial</button>
           <Action to="/" variant="outline" data-home-top="">Ver o site</Action>
         </div>
       </div>
@@ -156,6 +159,7 @@ export function DesignStudio({ theme, setTheme }) {
                   {templates.map(([path, label]) => <option key={path} value={path}>{label}</option>)}
                 </select>
               </label>
+              {template === "/" && <HomeEditor layout={homeLayout} setLayout={setHomeLayout} />}
               {range("pageMargin", "Margens laterais", 70, 145, "%", 5)}
               {range("contentWidth", "Largura máxima do conteúdo", 60, 91, " rem")}
               {range("heroHeight", "Altura mínima da capa", 70, 110, "%", 5)}
@@ -170,7 +174,7 @@ export function DesignStudio({ theme, setTheme }) {
               <button type="button" aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}>Celular</button>
             </div>
           </div>
-          <Preview theme={theme} route={route} device={device} />
+          <Preview theme={theme} homeLayout={homeLayout} route={route} device={device} />
         </section>
       </div>
     </div>

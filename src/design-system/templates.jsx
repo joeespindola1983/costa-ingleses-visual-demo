@@ -1,11 +1,11 @@
 import { Footer, SiteHeader } from "./organisms.jsx";
 import { PageIntro, SectionHeading } from "./molecules.jsx";
 
-export function SiteTemplate({ children, path, area, home, preview, onNavigate }) {
+export function SiteTemplate({ children, path, area, home, homeBlocks, preview, onNavigate }) {
   return (
     <div className="site" onClick={onNavigate}>
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
-      <SiteHeader route={path} home={home} area={area} booking={area !== "busca"} />
+      <SiteHeader route={path} home={home} homeBlocks={homeBlocks} area={area} booking={area !== "busca"} />
       <main id="conteudo" tabIndex={-1}>{children}</main>
       <Footer preview={preview} />
     </div>

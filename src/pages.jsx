@@ -20,69 +20,107 @@ const placeExperiences = [
   },
 ];
 
-export function Home({ map }) {
+function CoverBlock({ first, hasPlace }) {
+  const Heading = first ? "h1" : "h2";
+  return (
+  <section className="hero" data-home-area="inicio" aria-labelledby="hero-title">
+    <Picture className="hero__image" picture={images.coast} eager fetchPriority="high" />
+    <div className="hero__veil"></div>
+    <div className="section-width hero__content">
+      <p className="eyebrow">Praia dos Ingleses · Norte da ilha</p>
+      <Heading id="hero-title" tabIndex={first ? -1 : undefined} data-route-heading={first ? "" : undefined}>A ilha começa<br /><em>à beira-mar.</em></Heading>
+      <p>Estadias e experiências no norte de Florianópolis.</p>
+      {hasPlace && <a className="text-link" href="#o-lugar">Conhecer os Ingleses</a>}
+    </div>
+  </section>
+  );
+}
+
+function PlaceBlock() {
+  return (
+  <section className="place-section section-width" id="o-lugar" data-home-area="lugar" aria-labelledby="place-title">
+    <div className="place-section__photo"><Picture picture={images.dunes} /></div>
+    <div className="place-section__copy">
+      <p className="eyebrow">O lugar</p>
+      <h2 id="place-title" tabIndex={-1}>Entre a restinga <br />e o mar.</h2>
+      <p>Comece com uma caminhada entre as dunas. Da Praia dos Ingleses, siga a pé pela orla ou embarque para ver o norte da ilha a partir da água.</p>
+      <RouteLink className="text-link" to="/parceiros">Descobrir as experiências</RouteLink>
+      <ul className="place-examples" role="list" aria-label="O que fazer nos Ingleses">
+        {placeExperiences.map(({ slug, title, description, picture }) => (
+          <li key={slug}>
+            <RouteLink to={`/parceiros/${slug}`}>
+              <Picture picture={picture} alt="" />
+              <span><strong>{title}</strong><span>{description}</span></span>
+            </RouteLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  );
+}
+
+function StaysBlock() {
+  return (
+  <section className="home-section home-section--stays" id="estadias" data-home-area="estadias" data-expand-to="/estadias">
+    <div className="section-width">
+      <SectionHeading eyebrow="Estadias" title="Onde ficar."
+        action={<RouteLink className="text-link" to="/estadias" id="ver-estadias">Ver todas as estadias</RouteLink>}>
+        Da primeira luz na varanda ao último mergulho do dia.
+      </SectionHeading>
+      <StayGrid items={stays.filter(({ featured }) => featured)} gallery />
+    </div>
+  </section>
+  );
+}
+
+function ExperiencesBlock() {
+  return (
+  <section className="home-section" id="experiencias" data-home-area="parceiros" data-expand-to="/parceiros">
+    <div className="section-width">
+      <SectionHeading eyebrow="Parceiros locais" title="Quem faz a ilha."
+        action={<RouteLink className="text-link" to="/parceiros" id="ver-parceiros">Explorar experiências</RouteLink>}>
+        Gente da ilha conduzindo a prática, preparando a mesa e mostrando o caminho.
+      </SectionHeading>
+      <div className="partner-grid">
+        {partners.map((partner) => <PartnerCard key={partner.slug} partner={partner} />)}
+      </div>
+    </div>
+  </section>
+  );
+}
+
+function MapBlock({ map }) {
+  return (
+  <section className="map-area" id="mapa" data-home-area="mapa" data-expand-to="/mapa">
+    <div className="section-width">
+      <SectionHeading title="Tudo por perto."
+        action={<RouteLink className="text-link" to="/mapa" id="abrir-mapa">Expandir mapa</RouteLink>} />
+    </div>
+    <MapExplorer {...map} />
+  </section>
+  );
+}
+
+const blockComponents = {
+  inicio: CoverBlock,
+  lugar: PlaceBlock,
+  estadias: StaysBlock,
+  parceiros: ExperiencesBlock,
+  mapa: MapBlock,
+};
+
+export function Home({ map, blocks }) {
+  if (!blocks.length) {
+    return <PageIntro title="Costa dos Ingleses">Nenhum bloco está ativo na home.</PageIntro>;
+  }
   return (
     <>
-      <section className="hero" data-home-area="inicio" aria-labelledby="hero-title">
-        <Picture className="hero__image" picture={images.coast} eager fetchPriority="high" />
-        <div className="hero__veil"></div>
-        <div className="section-width hero__content">
-          <p className="eyebrow">Praia dos Ingleses · Norte da ilha</p>
-          <h1 id="hero-title" tabIndex={-1} data-route-heading>A ilha começa<br /><em>à beira-mar.</em></h1>
-          <p>Estadias e experiências no norte de Florianópolis.</p>
-          <a className="text-link" href="#o-lugar">Conhecer os Ingleses</a>
-        </div>
-      </section>
-
-      <section className="place-section section-width" id="o-lugar" data-home-area="lugar" aria-labelledby="place-title">
-        <div className="place-section__photo"><Picture picture={images.dunes} /></div>
-        <div className="place-section__copy">
-          <p className="eyebrow">O lugar</p>
-          <h2 id="place-title" tabIndex={-1}>Entre a restinga <br />e o mar.</h2>
-          <p>Comece com uma caminhada entre as dunas. Da Praia dos Ingleses, siga a pé pela orla ou embarque para ver o norte da ilha a partir da água.</p>
-          <RouteLink className="text-link" to="/parceiros">Descobrir as experiências</RouteLink>
-          <ul className="place-examples" role="list" aria-label="O que fazer nos Ingleses">
-            {placeExperiences.map(({ slug, title, description, picture }) => (
-              <li key={slug}>
-                <RouteLink to={`/parceiros/${slug}`}>
-                  <Picture picture={picture} alt="" />
-                  <span><strong>{title}</strong><span>{description}</span></span>
-                </RouteLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="home-section home-section--stays" id="estadias" data-home-area="estadias" data-expand-to="/estadias">
-        <div className="section-width">
-          <SectionHeading eyebrow="Estadias" title="Onde ficar."
-            action={<RouteLink className="text-link" to="/estadias" id="ver-estadias">Ver todas as estadias</RouteLink>}>
-            Da primeira luz na varanda ao último mergulho do dia.
-          </SectionHeading>
-          <StayGrid items={stays.filter(({ featured }) => featured)} gallery />
-        </div>
-      </section>
-
-      <section className="home-section" id="experiencias" data-home-area="parceiros" data-expand-to="/parceiros">
-        <div className="section-width">
-          <SectionHeading eyebrow="Parceiros locais" title="Quem faz a ilha."
-            action={<RouteLink className="text-link" to="/parceiros" id="ver-parceiros">Explorar experiências</RouteLink>}>
-            Gente da ilha conduzindo a prática, preparando a mesa e mostrando o caminho.
-          </SectionHeading>
-          <div className="partner-grid">
-            {partners.map((partner) => <PartnerCard key={partner.slug} partner={partner} />)}
-          </div>
-        </div>
-      </section>
-
-      <section className="map-area" id="mapa" data-home-area="mapa" data-expand-to="/mapa">
-        <div className="section-width">
-          <SectionHeading title="Tudo por perto."
-            action={<RouteLink className="text-link" to="/mapa" id="abrir-mapa">Expandir mapa</RouteLink>} />
-        </div>
-        <MapExplorer {...map} />
-      </section>
+      {blocks[0] !== "inicio" && <h1 className="visually-hidden" tabIndex={-1} data-route-heading>Costa dos Ingleses</h1>}
+      {blocks.map((id, index) => {
+        const Block = blockComponents[id];
+        return <Block key={id} map={map} first={index === 0} hasPlace={blocks.includes("lugar")} />;
+      })}
     </>
   );
 }

@@ -34,7 +34,7 @@ function sectionBoundary(sections, from, direction) {
     : { edge: gap.after, destination: gap.before, pair: gap.pair };
 }
 
-export function useHomeScroll(enabled) {
+export function useHomeScroll(enabled, blocks) {
   useEffect(() => {
     if (!enabled) return;
     const sections = [...document.querySelectorAll("#conteudo > [data-home-area]")];
@@ -177,5 +177,5 @@ export function useHomeScroll(enabled) {
       listeners.abort();
       clearTouch();
     };
-  }, [enabled]);
+  }, [enabled, blocks]);
 }

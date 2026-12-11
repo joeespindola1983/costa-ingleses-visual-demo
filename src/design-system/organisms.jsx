@@ -10,12 +10,13 @@ const areaNames = {
   busca: "Busca",
 };
 
-export function SiteHeader({ route, home = false, area, booking = true }) {
+export function SiteHeader({ route, home = false, homeBlocks, area, booking = true }) {
   const [scrolled, setScrolled] = useState(() => window.scrollY >= 32);
   const [homeArea, setHomeArea] = useState("inicio");
   const [open, setOpen] = useState(false);
   const header = useRef(null);
   const menuButton = useRef(null);
+  const coverFirst = home && homeBlocks[0] === "inicio";
 
   useEffect(() => {
     if (!home) return;
@@ -25,8 +26,8 @@ export function SiteHeader({ route, home = false, area, booking = true }) {
       frame = 0;
       const top = window.scrollY;
       setScrolled(top >= 32);
-      if (!sections.length) return;
-      if (top < 32) setOpen(false);
+      if (!sections.length) { setHomeArea("inicio"); return; }
+      if (coverFirst && top < 32) setOpen(false);
       const viewport = document.documentElement;
       const reachedBottom = top > 0 && top + viewport.clientHeight >= viewport.scrollHeight - 2;
       const line = Math.max((header.current?.getBoundingClientRect().bottom ?? 0) + 24, Math.min(window.innerHeight * .26, 180));
@@ -51,7 +52,7 @@ export function SiteHeader({ route, home = false, area, booking = true }) {
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
     };
-  }, [home]);
+  }, [home, homeBlocks, coverFirst]);
 
   useEffect(() => { setOpen(false); }, [route]);
 
@@ -74,18 +75,18 @@ export function SiteHeader({ route, home = false, area, booking = true }) {
   }, [open]);
 
   const activeArea = home ? homeArea : area;
-  const compact = !home || scrolled;
+  const compact = !coverFirst || scrolled;
   const areaName = Object.hasOwn(areaNames, activeArea) ? areaNames[activeArea] : undefined;
   const noAnimation = new URLSearchParams(location.search).get("animacao") === "off";
   const classes = [
-    "site-header", home && "site-header--hero", home && !compact && "site-header--expanded", compact && "site-header--compact",
+    "site-header", coverFirst && "site-header--hero", !compact && "site-header--expanded", compact && "site-header--compact",
     open && "site-header--menu-open", areaName && "site-header--context", noAnimation && "site-header--instant",
   ];
   const areaPath = `/${area}`;
   const insideArea = !home && areaName && route.split("?")[0] !== areaPath;
   const current = (item) => activeArea === item ? (home || insideArea ? "location" : "page") : undefined;
   return (
-    <div className={`site-header-slot${home ? " site-header-slot--hero" : ""}`}>
+    <div className={`site-header-slot${coverFirst ? " site-header-slot--hero" : ""}`}>
       <header ref={header} className={classes.filter(Boolean).join(" ")}>
         <div className="site-header__inner">
           <div className="header-identity">
@@ -100,7 +101,7 @@ export function SiteHeader({ route, home = false, area, booking = true }) {
           <nav id="site-menu" className="primary-nav" aria-label="Navegação principal"
             onClick={(event) => { if (event.target.closest("a")) setOpen(false); }}>
             <RouteLink to="/" data-home-top="" aria-current={home && homeArea === "inicio" ? "location" : undefined}>Início</RouteLink>
-            <a href={home ? "#o-lugar" : `#${placePath}`} aria-current={current("lugar")}>O lugar</a>
+            {homeBlocks.includes("lugar") && <a href={home ? "#o-lugar" : `#${placePath}`} aria-current={current("lugar")}>O lugar</a>}
             {["estadias", "parceiros", "mapa"].map((item) => (
               <RouteLink key={item} to={`/${item}`} aria-current={current(item)}>
                 {areaNames[item]}
