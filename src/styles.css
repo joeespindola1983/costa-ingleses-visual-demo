@@ -879,11 +879,12 @@ html[data-site-motion="expand"] [data-expanded-section] { position: relative; z-
     display: grid;
     gap: 0;
     position: absolute;
-    inset: calc(100% + 1px) 0 auto;
+    inset: calc(100% + 1px) var(--outer) auto auto;
+    inline-size: min(16rem, calc(100% - 2 * var(--outer)));
     max-height: calc(100dvh - var(--compact-header-height));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: .35rem var(--outer) .9rem;
+    padding: .35rem .95rem .9rem;
     border-bottom: 1px solid var(--ink);
     background: var(--ink);
     color: var(--paper);
@@ -903,6 +904,7 @@ html[data-site-motion="expand"] [data-expanded-section] { position: relative; z-
     transform: translateY(.65rem);
     transition: transform var(--menu-motion) cubic-bezier(.22,.72,.24,1), opacity var(--menu-motion) ease;
   }
+  .site-header:not(.site-header--expanded) .primary-nav > a { justify-content: flex-end; }
   .site-header--menu-open:not(.site-header--expanded) .primary-nav > * {
     opacity: 1;
     transform: none;
