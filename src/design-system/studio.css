@@ -101,7 +101,6 @@
   background: var(--paper);
 }
 .home-editor__list li[data-dragging] { border-color: var(--ink); background: var(--sand); }
-.home-editor__list li[data-disabled] .home-editor__block { color: var(--muted); }
 .home-editor__handle {
   display: grid;
   place-items: center;
@@ -114,8 +113,6 @@
 }
 [data-dragging] .home-editor__handle { cursor: grabbing; color: var(--ink); }
 .home-editor__block { display: flex; align-items: center; gap: .35rem; min-height: 2.65rem; font-size: .8rem; }
-.home-editor__visibility { display: flex; align-items: center; gap: .35rem; min-height: 2.65rem; min-width: 1.25rem; cursor: pointer; }
-.home-editor__list input { flex: 0 0 auto; margin: 0; accent-color: var(--ink); cursor: pointer; }
 .home-editor__edition {
   min-height: 2.65rem;
   padding: 0;

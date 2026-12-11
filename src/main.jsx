@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { initialSearch, mapPlaces, partners, stays } from "./content.js";
 import { SiteTemplate } from "./design-system/templates.jsx";
@@ -26,7 +26,6 @@ function App({ previewLayout = initialHomeLayout, previewCover = initialCover })
   const [sessionCover, setCover] = useState(initialCover);
   const homeLayout = preview ? previewLayout : sessionLayout;
   const cover = preview ? previewCover : sessionCover;
-  const visibleBlocks = useMemo(() => homeLayout.filter((block) => block.enabled).map((block) => block.id), [homeLayout]);
   const [pathname, query] = path.split("?");
   const [, section, slug, extra] = pathname.split("/");
   const params = new URLSearchParams(query);
@@ -37,7 +36,7 @@ function App({ previewLayout = initialHomeLayout, previewCover = initialCover })
   const requestedPoint = mapPlaces.find((point) => point.slug === params.get("ponto"));
   const map = { mapState, updateMap };
 
-  useHomeScroll(home, visibleBlocks);
+  useHomeScroll(home, homeLayout);
 
   useLayoutEffect(() => {
     if (preview && location.hash === "#/") window.scrollTo({ top: 0, behavior: "instant" });
@@ -65,13 +64,13 @@ function App({ previewLayout = initialHomeLayout, previewCover = initialCover })
   }
 
   let page = <NotFound />;
-  if (home) page = <Home map={map} blocks={visibleBlocks} cover={cover} previewCoverEditor={previewCoverEditor} />;
+  if (home) page = <Home map={map} blocks={homeLayout} cover={cover} previewCoverEditor={previewCoverEditor} />;
   else if (studio) page = <DesignStudio theme={theme} setTheme={setTheme} homeLayout={homeLayout} setHomeLayout={setHomeLayout}
     cover={cover} setCover={setCover} />;
   else if (preview && section === "amostras" && ["atomos", "moleculas"].includes(slug)) page = <Specimens type={slug} />;
   else if (!slug && section === "mapa") page = <MapPage {...map} />;
   else if (!slug && section === "busca") {
-    page = <SearchPage criteria={criteria} updateCriteria={updateCriteria} submitted={submitted}
+    page = <SearchPage key={path} criteria={criteria} updateCriteria={updateCriteria} submitted={submitted}
       onSearch={search} selectedStay={params.get("estadia")} />;
   } else if (section === "estadias" && !extra) {
     if (!slug) page = <StaysPage />;
@@ -82,7 +81,7 @@ function App({ previewLayout = initialHomeLayout, previewCover = initialCover })
   }
 
   return (
-    <SiteTemplate path={path} area={section} home={home} homeBlocks={visibleBlocks} preview={preview} onNavigate={handleLink}>{page}</SiteTemplate>
+    <SiteTemplate path={path} area={section} home={home} homeBlocks={homeLayout} preview={preview} onNavigate={handleLink}>{page}</SiteTemplate>
   );
 }
 

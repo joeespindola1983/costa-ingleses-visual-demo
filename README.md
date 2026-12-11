@@ -21,11 +21,13 @@ Abra **Configuração de design** no rodapé ou vá a `#/configuracao`. O labora
 
 Os tokens, átomos, moléculas, organismos compartilhados e templates ficam em `src/design-system/`. As páginas e os módulos do catálogo continuam usando esses componentes na navegação principal.
 
-Em **Templates → Home**, arraste os blocos pela alça ou use as setas para mudar a ordem. Marque quais aparecem no site. A nova montagem aparece na prévia e em **Ver o site** na mesma aba. O preset repõe os blocos e a ordem original.
+Em **Templates → Home**, arraste os blocos pela alça ou use as setas para mudar a ordem. A nova montagem aparece na prévia e em **Ver o site** na mesma aba. O preset repõe a ordem original.
 
 Clique em **Capa** na lista ou em **Editar capa** na prévia para ajustar a foto ou o vídeo, o título, o subtítulo e o botão. O arquivo local pode ter até 12 MB. Para mídias maiores, use uma URL HTTPS direta do arquivo.
 
-**Exportar JSON** baixa os tokens, a ordem e a visibilidade dos blocos e a configuração da capa. As mídias locais vão dentro do JSON. As mídias externas mantêm o link. **Importar JSON** restaura o conjunto na aba atual.
+**Exportar JSON** baixa os tokens, a ordem dos blocos e a configuração da capa. As mídias locais vão dentro do JSON. As mídias externas mantêm o link. **Importar JSON** restaura o conjunto na aba atual. Arquivos da versão anterior mantêm a ordem, com todos os blocos visíveis.
+
+Ao buscar estadias, o formulário se recolhe num resumo de datas, hóspedes e filtros. **Editar busca** reabre os campos.
 
 ## Executar e publicar
 

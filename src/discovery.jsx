@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { calendarDate, findStays, mapPlaces, nightCount, partnerCategories, partners, stays } from "./content.js";
+import { calendarDate, findStays, mapPlaces, money, nightCount, partnerCategories, partners, stays } from "./content.js";
 import { Action, Picture, RouteLink } from "./design-system/atoms.jsx";
 import { PageIntro, PartnerCard, SectionHeading, StayCard } from "./design-system/molecules.jsx";
 import { scrollToContent } from "./navigation.js";
@@ -254,9 +254,9 @@ function SearchForm({ criteria, updateCriteria, onSearch }) {
           <label className="field">Diária máxima
             <select name="maxRate" value={criteria.maxRate} onChange={changeAdvanced}>
               <option value="0">Sem limite</option>
-                <option value="250">Até R$ 250</option>
-                <option value="350">Até R$ 350</option>
-                <option value="500">Até R$ 500</option>
+              <option value="250">Até R$ 250</option>
+              <option value="350">Até R$ 350</option>
+              <option value="500">Até R$ 500</option>
             </select>
           </label>
           <div className="check-options">
@@ -270,31 +270,87 @@ function SearchForm({ criteria, updateCriteria, onSearch }) {
   );
 }
 
+const shortDate = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" });
+
+function SearchSummary({ criteria, onEdit, summaryRef }) {
+  const { arrival, departure, guests, bedrooms, maxRate, beachfront, entire } = criteria;
+  const dates = shortDate.formatRange(new Date(`${arrival}T00:00:00Z`), new Date(`${departure}T00:00:00Z`));
+  const filters = [
+    Number(bedrooms) > 0 && `${bedrooms}+ ${bedrooms === "1" ? "quarto" : "quartos"}`,
+    Number(maxRate) > 0 && `Até ${money(Number(maxRate))} por noite`,
+    beachfront && "Pé na areia",
+    entire && "Espaço inteiro",
+  ].filter(Boolean);
+  return (
+    <div className="search-summary" ref={summaryRef}>
+      <div>
+        <p><strong>{dates}</strong> · {guests} {guests === "1" ? "hóspede" : "hóspedes"}</p>
+        {filters.length > 0 && <p className="search-summary__filters">{filters.join(" · ")}</p>}
+      </div>
+      <Action variant="outline" aria-controls="filtros-da-estadia" aria-expanded={false} onClick={onEdit}>Editar busca</Action>
+    </div>
+  );
+}
+
 export function SearchPage({ criteria, updateCriteria, submitted, onSearch, selectedStay }) {
+  const formPanel = useRef(null);
+  const summary = useRef(null);
   const resultsRegion = useRef(null);
+  const [editing, setEditing] = useState(false);
+  const [destination, setDestination] = useState(null);
   const selected = stays.find(({ slug }) => slug === selectedStay);
   const snapshot = submitted?.selectedStay === selected?.slug ? submitted?.criteria : null;
   const results = snapshot ? findStays(snapshot, selected?.slug) : [];
+  const compact = Boolean(snapshot && !editing);
+  const instant = new URLSearchParams(location.search).get("animacao") === "off";
 
   function showResults() {
     onSearch(selected?.slug);
-    if (matchMedia("(max-width: 610px)").matches) {
-      requestAnimationFrame(() => {
-        scrollToContent(resultsRegion.current, matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
-      });
-    }
+    setEditing(false);
+    setDestination("results");
   }
+
+  function editSearch() {
+    setEditing(true);
+    setDestination("filters");
+  }
+
+  useEffect(() => {
+    if (!destination) return;
+    let active = true;
+    const reduced = instant || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frame = requestAnimationFrame(async () => {
+      if (!reduced) {
+        const animations = formPanel.current?.getAnimations?.() ?? [];
+        await Promise.allSettled(animations.map((animation) => animation.finished));
+      }
+      if (!active) return;
+      const goingToResults = destination === "results";
+      const target = goingToResults ? resultsRegion.current : formPanel.current;
+      const focus = goingToResults ? target : target?.querySelector("input");
+      const inset = goingToResults ? (summary.current?.getBoundingClientRect().height ?? 0) + 10 : 10;
+      focus?.focus({ preventScroll: true });
+      scrollToContent(target, reduced ? "instant" : "smooth", inset);
+      setDestination(null);
+    });
+    return () => { active = false; cancelAnimationFrame(frame); };
+  }, [destination, instant]);
 
   return (
     <>
       <PageIntro eyebrow="Sua viagem" title={selected ? `Datas para ${selected.name}.` : "Planeje sua estadia."}>
         Selecione o período, o número de hóspedes e as preferências de quem vai com você.
       </PageIntro>
-      <section className="section-width page-content search-page" aria-label="Pesquisar estadias">
+      <section className={`section-width page-content search-page${compact ? " search-page--compact" : ""}${instant ? " search-page--instant" : ""}`} aria-label="Pesquisar estadias">
         {selected && <RouteLink className="text-link search-clear" to="/busca">Pesquisar todos os apartamentos</RouteLink>}
-        <SearchForm criteria={criteria} updateCriteria={updateCriteria} onSearch={showResults} />
+        <div className="search-form-panel" id="filtros-da-estadia" ref={formPanel} inert={compact}>
+          <div className="search-form-panel__inner">
+            <SearchForm criteria={criteria} updateCriteria={updateCriteria} onSearch={showResults} />
+          </div>
+        </div>
+        {compact && <SearchSummary criteria={snapshot} onEdit={editSearch} summaryRef={summary} />}
         {snapshot && (
-          <div className="search-results" role="region" aria-label="Resultados da busca" ref={resultsRegion}>
+          <div className="search-results" role="region" aria-label="Resultados da busca" tabIndex={-1} ref={resultsRegion}>
             <SectionHeading eyebrow="Disponibilidade demonstrativa" title={results.length ? "Estadias para estas datas" : "Nenhuma estadia para estas datas"} />
             <p className="visually-hidden" role="status">{results.length} {results.length === 1 ? "estadia encontrada" : "estadias encontradas"}</p>
             {results.length ? <StayGrid items={results} nights={nightCount(snapshot)} /> : <p>Tente outras datas ou ajuste as preferências da estadia.</p>}

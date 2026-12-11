@@ -9,11 +9,11 @@ function readPath() {
 const areas = ["/", "/estadias", "/parceiros", "/mapa", "/busca"];
 export const placePath = "/?secao=o-lugar";
 
-export function scrollToContent(element, behavior) {
+export function scrollToContent(element, behavior, extraInset = 0) {
   if (!element) return;
   const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
-  window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - padding - margin, behavior });
+  window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - padding - margin - extraInset, behavior });
 }
 
 function showPlace() {

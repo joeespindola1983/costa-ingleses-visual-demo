@@ -34,20 +34,21 @@ function readTheme(theme) {
 
 export function readPreset(contents) {
   const data = JSON.parse(contents);
-  if (data?.format !== format || data.version !== 1) return null;
+  if (data?.format !== format || ![1, 2].includes(data.version)) return null;
   const theme = readTheme(data.theme);
   const { layout, cover } = data.home ?? {};
-  if (!theme || !isHomeLayout(layout) || !validCoverCopy(cover) || !validCoverMedia(cover.media)) return null;
+  const order = data.version === 1 && Array.isArray(layout) ? layout.map((block) => block?.id) : layout;
+  if (!theme || !isHomeLayout(order) || !validCoverCopy(cover) || !validCoverMedia(cover.media)) return null;
   const copy = Object.fromEntries(coverFields.map(([key]) => [key, cover[key]]));
   return {
     theme,
-    layout: layout.map(({ id, enabled }) => ({ id, enabled })),
+    layout: order,
     cover: { ...copy, media: { kind: cover.media.kind, src: cover.media.src } },
   };
 }
 
 export function downloadPreset(theme, layout, cover) {
-  const json = JSON.stringify({ format, version: 1, theme, home: { layout, cover } }, null, 2);
+  const json = JSON.stringify({ format, version: 2, theme, home: { layout, cover } }, null, 2);
   const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;

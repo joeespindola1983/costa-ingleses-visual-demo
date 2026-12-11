@@ -101,7 +101,7 @@ export function SiteHeader({ route, home = false, homeBlocks, area, booking = tr
           <nav id="site-menu" className="primary-nav" aria-label="Navegação principal"
             onClick={(event) => { if (event.target.closest("a")) setOpen(false); }}>
             <RouteLink to="/" data-home-top="" aria-current={home && homeArea === "inicio" ? "location" : undefined}>Início</RouteLink>
-            {homeBlocks.includes("lugar") && <a href={home ? "#o-lugar" : `#${placePath}`} aria-current={current("lugar")}>O lugar</a>}
+            <a href={home ? "#o-lugar" : `#${placePath}`} aria-current={current("lugar")}>O lugar</a>
             {["estadias", "parceiros", "mapa"].map((item) => (
               <RouteLink key={item} to={`/${item}`} aria-current={current(item)}>
                 {areaNames[item]}

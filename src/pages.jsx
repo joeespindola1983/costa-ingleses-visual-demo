@@ -21,7 +21,7 @@ const placeExperiences = [
   },
 ];
 
-function CoverBlock({ first, hasPlace, cover, previewCoverEditor }) {
+function CoverBlock({ first, cover, previewCoverEditor }) {
   const Heading = first ? "h1" : "h2";
   const [firstLine, ...lines] = cover.title.trim().split("\n");
   const link = coverLink(cover.buttonHref);
@@ -45,7 +45,7 @@ function CoverBlock({ first, hasPlace, cover, previewCoverEditor }) {
         {firstLine || "Costa dos Ingleses"}{lines.length > 0 && <><br /><em>{lines.join("\n")}</em></>}
       </Heading>
       {cover.subtitle.trim() && <p>{cover.subtitle}</p>}
-      {cover.buttonLabel.trim() && link && (link !== "#o-lugar" || hasPlace) && (
+      {cover.buttonLabel.trim() && link && (
         <a className="text-link" href={link} target={external ? "_blank" : undefined}
           rel={external ? "noreferrer" : undefined}>{cover.buttonLabel}</a>
       )}
@@ -129,15 +129,12 @@ const blockComponents = {
 };
 
 export function Home({ map, blocks, cover, previewCoverEditor }) {
-  if (!blocks.length) {
-    return <PageIntro title="Costa dos Ingleses">Nenhum bloco está ativo na home.</PageIntro>;
-  }
   return (
     <>
       {blocks[0] !== "inicio" && <h1 className="visually-hidden" tabIndex={-1} data-route-heading>Costa dos Ingleses</h1>}
       {blocks.map((id, index) => {
         const Block = blockComponents[id];
-        return <Block key={id} map={map} first={index === 0} hasPlace={blocks.includes("lugar")}
+        return <Block key={id} map={map} first={index === 0}
           cover={cover} previewCoverEditor={previewCoverEditor} />;
       })}
     </>
