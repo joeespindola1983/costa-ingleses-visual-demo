@@ -23,6 +23,10 @@ Os tokens, átomos, moléculas, organismos compartilhados e templates ficam em `
 
 Em **Templates → Home**, arraste os blocos pela alça ou use as setas para mudar a ordem. Marque quais aparecem no site. A nova montagem aparece na prévia e em **Ver o site** na mesma aba. O preset repõe os blocos e a ordem original.
 
+Clique em **Capa** na lista ou em **Editar capa** na prévia para ajustar a foto ou o vídeo, o título, o subtítulo e o botão. O arquivo local pode ter até 12 MB. Para mídias maiores, use uma URL HTTPS direta do arquivo.
+
+**Exportar JSON** baixa os tokens, a ordem e a visibilidade dos blocos e a configuração da capa. As mídias locais vão dentro do JSON. As mídias externas mantêm o link. **Importar JSON** restaura o conjunto na aba atual.
+
 ## Executar e publicar
 
 Requer Node.js 22.12 ou superior.

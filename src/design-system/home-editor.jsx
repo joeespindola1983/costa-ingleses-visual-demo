@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { homeBlocks } from "./home-layout.js";
 
-export function HomeEditor({ layout, setLayout }) {
+export function HomeEditor({ layout, setLayout, onEditCover, editingCover }) {
   const list = useRef(null);
   const drag = useRef(null);
   const [dragged, setDragged] = useState(null);
@@ -53,14 +53,19 @@ export function HomeEditor({ layout, setLayout }) {
           <li key={id} data-dragging={dragged === id || undefined} data-disabled={!enabled || undefined}>
             <span className="home-editor__handle" aria-hidden="true"
               onPointerDown={(event) => beginDrag(event, id)}>⠿</span>
-            <label>
-              <input type="checkbox" checked={enabled} aria-label={`Exibir ${homeBlocks[id]}`}
-                onChange={(event) => {
-                  const checked = event.target.checked;
-                  setLayout((current) => current.map((block) => block.id === id ? { ...block, enabled: checked } : block));
-                }} />
-              <span>{homeBlocks[id]}</span>
-            </label>
+            <div className="home-editor__block">
+              <label className="home-editor__visibility">
+                <input type="checkbox" checked={enabled} aria-label={`Exibir ${homeBlocks[id]}`}
+                  onChange={(event) => {
+                    const checked = event.target.checked;
+                    setLayout((current) => current.map((block) => block.id === id ? { ...block, enabled: checked } : block));
+                  }} />
+                {id !== "inicio" && <span>{homeBlocks[id]}</span>}
+              </label>
+              {id === "inicio" ? <button type="button" className="home-editor__edition" onClick={onEditCover}
+                aria-label="Editar bloco Capa" aria-expanded={editingCover} aria-controls={editingCover ? "editar-capa" : undefined}>Capa</button>
+                : null}
+            </div>
             <div className="home-editor__arrows">
               <button type="button" aria-label={`Subir ${homeBlocks[id]}`} disabled={index === 0}
                 onClick={() => { move(id, index - 1); setAnnouncement(`${homeBlocks[id]} na posição ${index}.`); }}>↑</button>

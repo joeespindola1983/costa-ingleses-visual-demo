@@ -6,6 +6,7 @@ import { DesignStudio } from "./design-system/studio.jsx";
 import { Specimens } from "./design-system/specimens.jsx";
 import { applyTheme, initialTheme } from "./design-system/theme.js";
 import { homeLayoutMessage, initialHomeLayout, isHomeLayout, sameHomeLayout } from "./design-system/home-layout.js";
+import { initialCover, sameCover, validCoverCopy, validCoverMedia } from "./design-system/cover.js";
 import { MapPage, PartnersPage, SearchPage, StaysPage } from "./discovery.jsx";
 import { Home, NotFound, PartnerDetail, StayDetail } from "./pages.jsx";
 import { useHomeScroll } from "./home-scroll.js";
@@ -13,15 +14,18 @@ import { useNavigation } from "./navigation.js";
 import "./styles.css";
 
 const preview = window.parent !== window && new URLSearchParams(location.search).get("previa") === "design";
+const previewCoverEditor = preview && new URLSearchParams(location.search).get("editar") === "capa";
 
-function App({ previewLayout = initialHomeLayout }) {
+function App({ previewLayout = initialHomeLayout, previewCover = initialCover }) {
   const { path, handleLink } = useNavigation();
   const [criteria, updateCriteria] = useState(initialSearch);
   const [submitted, setSubmitted] = useState(null);
   const [mapState, updateMap] = useState({ layers: { estadias: true, parceiros: true }, selected: "" });
   const [theme, setTheme] = useState(initialTheme);
   const [sessionLayout, setHomeLayout] = useState(initialHomeLayout);
+  const [sessionCover, setCover] = useState(initialCover);
   const homeLayout = preview ? previewLayout : sessionLayout;
+  const cover = preview ? previewCover : sessionCover;
   const visibleBlocks = useMemo(() => homeLayout.filter((block) => block.enabled).map((block) => block.id), [homeLayout]);
   const [pathname, query] = path.split("?");
   const [, section, slug, extra] = pathname.split("/");
@@ -61,8 +65,9 @@ function App({ previewLayout = initialHomeLayout }) {
   }
 
   let page = <NotFound />;
-  if (home) page = <Home map={map} blocks={visibleBlocks} />;
-  else if (studio) page = <DesignStudio theme={theme} setTheme={setTheme} homeLayout={homeLayout} setHomeLayout={setHomeLayout} />;
+  if (home) page = <Home map={map} blocks={visibleBlocks} cover={cover} previewCoverEditor={previewCoverEditor} />;
+  else if (studio) page = <DesignStudio theme={theme} setTheme={setTheme} homeLayout={homeLayout} setHomeLayout={setHomeLayout}
+    cover={cover} setCover={setCover} />;
   else if (preview && section === "amostras" && ["atomos", "moleculas"].includes(slug)) page = <Specimens type={slug} />;
   else if (!slug && section === "mapa") page = <MapPage {...map} />;
   else if (!slug && section === "busca") {
@@ -85,12 +90,20 @@ const root = createRoot(document.getElementById("root"));
 root.render(<App />);
 
 if (preview) {
-  let current = initialHomeLayout;
+  let currentLayout = initialHomeLayout;
+  let currentCover = initialCover;
   window.addEventListener("message", (event) => {
     if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== homeLayoutMessage) return;
-    const layout = event.data.layout;
-    if (!isHomeLayout(layout) || sameHomeLayout(current, layout)) return;
-    current = layout;
-    root.render(<App previewLayout={layout} />);
+    const { layout, copy, media } = event.data;
+    const nextLayout = isHomeLayout(layout) && !sameHomeLayout(currentLayout, layout) ? layout : currentLayout;
+    const nextCover = {
+      ...currentCover,
+      ...(validCoverCopy(copy) && copy),
+      ...(validCoverMedia(media) && { media }),
+    };
+    if (nextLayout === currentLayout && sameCover(currentCover, nextCover)) return;
+    currentLayout = nextLayout;
+    currentCover = nextCover;
+    root.render(<App previewLayout={currentLayout} previewCover={currentCover} />);
   });
 }

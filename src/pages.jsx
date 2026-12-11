@@ -3,6 +3,7 @@ import { Action, Picture, RouteLink } from "./design-system/atoms.jsx";
 import { PageIntro, PartnerCard, SectionHeading, StayCard } from "./design-system/molecules.jsx";
 import { PhotoGallery } from "./design-system/organisms.jsx";
 import { DetailTemplate } from "./design-system/templates.jsx";
+import { coverEditMessage, coverLink } from "./design-system/cover.js";
 import { MapExplorer, StayGrid } from "./discovery.jsx";
 
 const placeExperiences = [
@@ -20,17 +21,34 @@ const placeExperiences = [
   },
 ];
 
-function CoverBlock({ first, hasPlace }) {
+function CoverBlock({ first, hasPlace, cover, previewCoverEditor }) {
   const Heading = first ? "h1" : "h2";
+  const [firstLine, ...lines] = cover.title.trim().split("\n");
+  const link = coverLink(cover.buttonHref);
+  const external = link.startsWith("https:");
+  const activeVideo = cover.media.kind === "video" && cover.media.src;
+  const picture = cover.media.src && !activeVideo ? { src: cover.media.src, alt: "" } : images.coast;
   return (
   <section className="hero" data-home-area="inicio" aria-labelledby="hero-title">
-    <Picture className="hero__image" picture={images.coast} eager fetchPriority="high" />
+    {activeVideo ? (
+      <video key={cover.media.src} className="hero__image" src={cover.media.src} poster={images.coast.src}
+        autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches} muted loop playsInline aria-hidden="true" />
+    ) : <Picture className="hero__image" picture={picture} eager fetchPriority="high" />}
     <div className="hero__veil"></div>
+    {previewCoverEditor && <button className="hero__edit" type="button" onClick={() => {
+      window.parent.postMessage({ type: coverEditMessage }, location.origin);
+    }}>Editar capa</button>}
     <div className="section-width hero__content">
       <p className="eyebrow">Praia dos Ingleses · Norte da ilha</p>
-      <Heading id="hero-title" tabIndex={first ? -1 : undefined} data-route-heading={first ? "" : undefined}>A ilha começa<br /><em>à beira-mar.</em></Heading>
-      <p>Estadias e experiências no norte de Florianópolis.</p>
-      {hasPlace && <a className="text-link" href="#o-lugar">Conhecer os Ingleses</a>}
+      <Heading id="hero-title" className={firstLine ? undefined : "visually-hidden"} tabIndex={first ? -1 : undefined}
+        data-route-heading={first ? "" : undefined}>
+        {firstLine || "Costa dos Ingleses"}{lines.length > 0 && <><br /><em>{lines.join("\n")}</em></>}
+      </Heading>
+      {cover.subtitle.trim() && <p>{cover.subtitle}</p>}
+      {cover.buttonLabel.trim() && link && (link !== "#o-lugar" || hasPlace) && (
+        <a className="text-link" href={link} target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}>{cover.buttonLabel}</a>
+      )}
     </div>
   </section>
   );
@@ -110,7 +128,7 @@ const blockComponents = {
   mapa: MapBlock,
 };
 
-export function Home({ map, blocks }) {
+export function Home({ map, blocks, cover, previewCoverEditor }) {
   if (!blocks.length) {
     return <PageIntro title="Costa dos Ingleses">Nenhum bloco está ativo na home.</PageIntro>;
   }
@@ -119,7 +137,8 @@ export function Home({ map, blocks }) {
       {blocks[0] !== "inicio" && <h1 className="visually-hidden" tabIndex={-1} data-route-heading>Costa dos Ingleses</h1>}
       {blocks.map((id, index) => {
         const Block = blockComponents[id];
-        return <Block key={id} map={map} first={index === 0} hasPlace={blocks.includes("lugar")} />;
+        return <Block key={id} map={map} first={index === 0} hasPlace={blocks.includes("lugar")}
+          cover={cover} previewCoverEditor={previewCoverEditor} />;
       })}
     </>
   );
